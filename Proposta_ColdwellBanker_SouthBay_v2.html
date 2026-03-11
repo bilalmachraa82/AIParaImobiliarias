@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiParaTi — Proposta v2.0 · Coldwell Banker SouthBay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --cb-blue: #002D5F;
+    --cb-gold: #B8860B;
+    --cb-light-gold: #D4A843;
+    --cb-dark: #0A1628;
+    --cb-navy: #001A3A;
+    --cb-white: #FFFFFF;
+    --cb-cream: #FAF8F5;
+    --cb-gray: #6B7B8D;
+    --cb-light-gray: #E8ECF0;
+    --ai-teal: #0D9488;
+    --ai-green: #10B981;
+    --ai-cyan: #06B6D4;
+    --gradient-premium: linear-gradient(135deg, var(--cb-blue) 0%, var(--cb-navy) 50%, #0D2B4A 100%);
+    --gradient-gold: linear-gradient(135deg, var(--cb-gold) 0%, var(--cb-light-gold) 100%);
+    --shadow-soft: 0 4px 24px rgba(0,45,95,0.08);
+    --shadow-card: 0 8px 32px rgba(0,45,95,0.12);
+    --shadow-elevated: 0 16px 48px rgba(0,45,95,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cb-cream);
+    color: var(--cb-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--gradient-premium);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(184,134,11,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(13,148,136,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(184,134,11,0.15);
+    border: 1px solid rgba(184,134,11,0.3);
+    color: var(--cb-light-gold);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logos {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logos .logo-divider {
+    width: 2px;
+    height: 40px;
+    background: var(--cb-gold);
+    opacity: 0.5;
+  }
+
+  .hero-logos .logo-ai {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    color: var(--ai-teal);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .prepared-for {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .prepared-for-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cb-light-gold);
+    white-space: nowrap;
+  }
+  .prepared-for-people {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .person-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .person-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--cb-gold);
+    background: rgba(184,134,11,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--cb-light-gold);
+    font-weight: 700;
+  }
+  .person-card .person-name {
+    font-weight: 600;
+    color: var(--cb-white);
+    font-size: 0.95rem;
+  }
+  .person-card .person-role {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--cb-white);
+    font-weight: 700;
+    max-width: 850px;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-gold);
+    color: var(--cb-white);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(184,134,11,0.3);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,134,11,0.4);
+  }
+
+  .hero-version {
+    display: inline-block;
+    background: rgba(13,148,136,0.2);
+    border: 1px solid rgba(13,148,136,0.3);
+    color: var(--ai-teal);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: rgba(13,148,136,0.1);
+    color: var(--ai-teal);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--cb-blue);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--cb-gray);
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== PROBLEM ===== */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .problem-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .problem-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--cb-blue);
+    margin-bottom: 0.8rem;
+  }
+
+  .problem-text {
+    color: var(--cb-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .problem-source {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ===== MEETING INSIGHTS ===== */
+  .insights-banner {
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    margin: -2rem auto 3rem;
+    max-width: 1100px;
+    color: white;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .insight-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .insight-item h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .insight-item p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.4;
+  }
+
+  .insight-quote {
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    border-left: 3px solid rgba(255,255,255,0.3);
+    padding-left: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ===== SCENARIOS ===== */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .scenario-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--cb-light-gray);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .scenario-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .scenario-card.critical { border-left-color: #EF4444; }
+  .scenario-card.high { border-left-color: #F59E0B; }
+  .scenario-card.medium { border-left-color: var(--ai-teal); }
+
+  .scenario-id {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cb-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .scenario-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cb-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .scenario-card p {
+    font-size: 0.85rem;
+    color: var(--cb-gray);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .scenario-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .scenario-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-sms { background: rgba(99,102,241,0.1); color: #6366F1; }
+  .tag-chat { background: rgba(13,148,136,0.1); color: #0D9488; }
+  .tag-voice { background: rgba(234,179,8,0.1); color: #D97706; }
+  .tag-auto { background: rgba(16,185,129,0.1); color: #059669; }
+  .tag-nocrm { background: rgba(239,68,68,0.08); color: #DC2626; }
+  .tag-phase { background: rgba(0,45,95,0.08); color: var(--cb-blue); }
+
+  .scenario-priority {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+  }
+
+  .priority-critical { background: rgba(239,68,68,0.1); color: #EF4444; }
+  .priority-high { background: rgba(245,158,11,0.1); color: #D97706; }
+  .priority-medium { background: rgba(13,148,136,0.1); color: #0D9488; }
+
+  /* ===== SYSTEM SECTION (dark) ===== */
+  .system-section {
+    background: var(--gradient-premium);
+    padding: 5rem 2rem;
+  }
+
+  .system-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .system-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .system-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--cb-white);
+    margin-bottom: 0.8rem;
+  }
+
+  .system-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flow-number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: var(--gradient-gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .flow-content h4 {
+    color: var(--cb-white);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .flow-content p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+
+  .channels-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .cap-title {
+    color: var(--cb-light-gold);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .cap-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .cap-item:last-child { border-bottom: none; }
+
+  .cap-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: rgba(13,148,136,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .cap-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+  }
+
+  /* ===== DEMO ===== */
+  .demo-banner {
+    background: linear-gradient(135deg, var(--cb-blue), #0F3460);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .demo-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--cb-white);
+    margin-bottom: 0.8rem;
+  }
+
+  .demo-banner p {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-gold);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px rgba(184,134,11,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .demo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,134,11,0.4);
+  }
+
+  /* ===== ROI ===== */
+  .roi-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--cb-light-gray);
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .roi-column h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cb-blue);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .roi-line {
+    color: var(--cb-gray);
+    font-size: 0.9rem;
+    padding: 0.3rem 0;
+    line-height: 1.5;
+  }
+
+  .roi-divider {
+    width: 1px;
+    background: var(--cb-light-gray);
+    align-self: stretch;
+  }
+
+  .roi-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--ai-teal);
+    margin: 0.5rem 0;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+  }
+
+  .pricing-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--cb-gold);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pricing-card.pilot {
+    border-color: var(--ai-teal);
+    background: linear-gradient(180deg, rgba(13,148,136,0.03) 0%, white 100%);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-gold);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .pricing-pilot-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--ai-teal), #0F766E);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .pricing-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cb-blue);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .pricing-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--cb-dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .pricing-price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--cb-gray);
+  }
+
+  .pricing-setup {
+    font-size: 0.8rem;
+    color: var(--cb-gray);
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--cb-light-gray);
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-features li {
+    padding: 0.35rem 0;
+    font-size: 0.8rem;
+    color: var(--cb-gray);
+    padding-left: 1.4rem;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--ai-teal);
+    font-weight: 700;
+  }
+
+  .pricing-commitment {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ===== TECH GRID ===== */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .tech-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    border-left: 3px solid var(--ai-teal);
+  }
+
+  .tech-card h4 {
+    font-size: 0.95rem;
+    color: var(--cb-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .tech-card p {
+    font-size: 0.82rem;
+    color: var(--cb-gray);
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .tech-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    background: rgba(13,148,136,0.1);
+    color: var(--ai-teal);
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 40px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .timeline-week {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cb-blue);
+    text-align: right;
+    padding-top: 0.2rem;
+  }
+
+  .timeline-dot-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    border: 3px solid var(--cb-cream);
+    box-shadow: 0 0 0 2px var(--cb-gold);
+    z-index: 1;
+  }
+
+  .timeline-line {
+    width: 2px;
+    flex: 1;
+    background: var(--cb-light-gray);
+  }
+
+  .timeline-content {
+    padding: 0 0 2rem 1rem;
+  }
+
+  .timeline-content h4 {
+    font-size: 1rem;
+    color: var(--cb-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.85rem;
+    color: var(--cb-gray);
+    line-height: 1.5;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    background: var(--gradient-premium);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--cb-white);
+    margin-bottom: 1rem;
+  }
+
+  .contact-section p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    text-align: left;
+    display: inline-block;
+  }
+
+  .contact-name {
+    font-weight: 700;
+    color: var(--cb-white);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-role {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+
+  .contact-info {
+    color: var(--cb-light-gold);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 1.5rem 2rem;
+    color: var(--cb-gray);
+    font-size: 0.75rem;
+    background: white;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 2.2rem; }
+    .section-title { font-size: 1.8rem; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+    .flow-grid { grid-template-columns: 1fr; }
+    .roi-grid { grid-template-columns: 1fr; }
+    .roi-divider { width: 100%; height: 1px; }
+    .prepared-for { flex-direction: column; gap: 1rem; }
+    .scenarios-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ===== tIAgo WIDGET ===== */
+  elevenlabs-convai {
+    --elevenlabs-convai-widget-width: 56px;
+    --elevenlabs-convai-widget-height: 56px;
+  }
+  .tiago-widget-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+  }
+  .tiago-popup-hint {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    background: linear-gradient(135deg, #012169, #0a3a8a);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 0.85rem;
+    max-width: 260px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 10000;
+    animation: popupFadeIn 0.5s ease-out 2s both;
+    line-height: 1.4;
+  }
+  .tiago-popup-hint .close-hint {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  @keyframes popupFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Proposta v2.0 · Pós-Reunião</div>
+
+  <div class="hero-logos">
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:white; font-weight:700;">COLDWELL BANKER</div>
+      <div style="color:var(--cb-light-gold); font-size:0.75rem; letter-spacing:2px; font-weight:600;">SOUTH BAY</div>
+    </div>
+    <div class="logo-divider"></div>
+    <div class="logo-ai">AiParaTi</div>
+  </div>
+
+  <h1>Sistema Inteligente de Recuperação e Qualificação de Leads</h1>
+  <p>Multicanal. Sem dependência de CRM. Operacional em 2 semanas. SMS + Chat + Voz — adaptado às necessidades reais identificadas na nossa reunião.</p>
+
+  <a href="#scenarios" class="hero-cta">Ver Cenários →</a>
+
+  <div class="hero-version">Actualizada após reunião com Sacha Fischietti & Miriam Tavares · Março 2026</div>
+
+  <div class="prepared-for">
+    <span class="prepared-for-label">Preparada para</span>
+    <div class="prepared-for-people">
+      <div class="person-card">
+        <div class="person-avatar">SF</div>
+        <div>
+          <div class="person-name">Sacha Fischietti</div>
+          <div class="person-role">Broker / Owner</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar">MT</div>
+        <div>
+          <div class="person-name">Miriam Tavares</div>
+          <div class="person-role">Operations Manager</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="fade-in">
+  <span class="section-label">O Desafio Identificado</span>
+  <h2 class="section-title">Cada lead sem resposta é uma venda que vai para a concorrência</h2>
+  <p class="section-subtitle">Na reunião, confirmámos o problema: chamadas perdidas ao fim-de-semana, leads que ficam dias sem resposta, e consultores que não actualizam o CRM. Estes são dados do sector que validam a urgência.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-stat">78%</div>
+      <p class="problem-text">dos compradores fecham negócio com o primeiro agente que responde</p>
+      <p class="problem-source">NAR — National Association of Realtors</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">21×</div>
+      <p class="problem-text">mais probabilidade de qualificar a lead se contactada nos primeiros 5 minutos</p>
+      <p class="problem-source">InsideSales / MIT Lead Response Study</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">47h</div>
+      <p class="problem-text">tempo médio de resposta de um agente imobiliário a uma lead online</p>
+      <p class="problem-source">Verse.ai Real Estate Report</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">85%</div>
+      <p class="problem-text">das leads online são perdidas na primeira hora sem follow-up</p>
+      <p class="problem-source">InsideSales / Verse.ai</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS DA REUNIÃO -->
+<div class="insights-banner fade-in" style="margin: 0 auto; max-width: 1100px; margin-top:-2rem; margin-bottom: 0;">
+  <div style="text-align:center; margin-bottom: 0.5rem;">
+    <span style="font-size:0.7rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.6);">Insights da Reunião</span>
+  </div>
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; text-align:center; margin-bottom:0.3rem;">O que ouvimos e o que mudámos</h3>
+  <p style="text-align:center; font-size:0.9rem; color:rgba(255,255,255,0.7); margin-bottom:1.5rem;">A proposta v1.0 era focada em voz. Após a reunião, pivotámos para um sistema multicanal texto-primeiro.</p>
+
+  <div class="insights-grid">
+    <div class="insight-item">
+      <h4>💬 Texto > Voz</h4>
+      <p>Sacha e Miriam preferem SMS e chat. O sistema agora prioriza canais de texto.</p>
+    </div>
+    <div class="insight-item">
+      <h4>🔒 CRM Bloqueado</h4>
+      <p>Casafari é controlado pela CB Portugal. Fase 1 funciona sem qualquer dependência de CRM.</p>
+    </div>
+    <div class="insight-item">
+      <h4>📞 Chamadas Perdidas</h4>
+      <p>Principal dor: leads que ligam ao fim-de-semana e ninguém atende. Cobertura 24/7 essencial.</p>
+    </div>
+    <div class="insight-item">
+      <h4>🧪 Piloto Gratuito</h4>
+      <p>Sacha quer experimentar sem risco. Criámos um piloto de 30 dias sem custo.</p>
+    </div>
+  </div>
+
+  <div class="insight-quote">
+    "Vamos experimentar" — Sacha Fischietti, na reunião de 7 de Março 2026
+  </div>
+</div>
+
+<!-- 7 CENÁRIOS -->
+<section class="fade-in" id="scenarios">
+  <span class="section-label">Cenários Validados</span>
+  <h2 class="section-title">7 cenários desenhados para a SouthBay</h2>
+  <p class="section-subtitle">Cada cenário foi identificado na reunião com a Sacha e a Miriam. Ordenados por prioridade e impacto imediato.</p>
+
+  <div class="scenarios-grid">
+    <!-- C1 -->
+    <div class="scenario-card critical">
+      <span class="scenario-priority priority-critical">Crítico</span>
+      <div class="scenario-id">C1 · Fase 1</div>
+      <h4>SMS Callback — Chamadas Perdidas</h4>
+      <p>Chamada não atendida → SMS automático em 30 seg com link inteligente para callback, chat ou agendamento. Cobertura 24/7 incluindo fins-de-semana.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-sms">SMS</span>
+        <span class="scenario-tag tag-auto">Automático</span>
+        <span class="scenario-tag tag-nocrm">Zero CRM</span>
+      </div>
+    </div>
+
+    <!-- C2 -->
+    <div class="scenario-card high">
+      <span class="scenario-priority priority-high">Alto</span>
+      <div class="scenario-id">C2 · Fase 1</div>
+      <h4>Chat Agent Inteligente</h4>
+      <p>Widget no site CB SouthBay que qualifica leads via texto. Recolhe dados, responde sobre imóveis, agenda visitas — tudo por chat, sem necessidade de telefonar.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-chat">Chat</span>
+        <span class="scenario-tag tag-auto">Automático</span>
+        <span class="scenario-tag tag-nocrm">Zero CRM</span>
+      </div>
+    </div>
+
+    <!-- C7 -->
+    <div class="scenario-card high">
+      <span class="scenario-priority priority-high">Alto</span>
+      <div class="scenario-id">C7 · Fase 1</div>
+      <h4>Cobertura After-Hours 24/7</h4>
+      <p>Fora do horário de escritório, o sistema responde automaticamente via SMS e chat. Leads recebem confirmação instantânea e são contactados na manhã seguinte com prioridade.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-sms">SMS</span>
+        <span class="scenario-tag tag-chat">Chat</span>
+        <span class="scenario-tag tag-nocrm">Zero CRM</span>
+      </div>
+    </div>
+
+    <!-- C3 -->
+    <div class="scenario-card high">
+      <span class="scenario-priority priority-high">Alto</span>
+      <div class="scenario-id">C3 · Fase 2</div>
+      <h4>Reactivação de Leads Frios</h4>
+      <p>Exportar leads antigos (CSV do Casafari ou manual) → campanha SMS personalizada para re-engajar. Até 300 leads/mês reactivados no plano Avançado.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-sms">SMS Campanha</span>
+        <span class="scenario-tag tag-auto">Semi-auto</span>
+        <span class="scenario-tag tag-phase">CSV Manual</span>
+      </div>
+    </div>
+
+    <!-- C4 -->
+    <div class="scenario-card medium">
+      <span class="scenario-priority priority-medium">Médio</span>
+      <div class="scenario-id">C4 · Fase 2</div>
+      <h4>Escalonamento Automático</h4>
+      <p>Se o consultor não contacta a lead em 2-4h, o sistema re-notifica ou escala para o team leader. Garante que nenhuma lead fica esquecida.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-auto">Automação</span>
+        <span class="scenario-tag tag-sms">Notificação</span>
+        <span class="scenario-tag tag-phase">Fase 2</span>
+      </div>
+    </div>
+
+    <!-- C5 -->
+    <div class="scenario-card medium">
+      <span class="scenario-priority priority-medium">Médio</span>
+      <div class="scenario-id">C5 · Fase 2</div>
+      <h4>Assistente Voz Inbound — MarIA</h4>
+      <p>Número PT dedicado (+351) com assistente de voz MarIA. Atende, qualifica e agenda visitas por telefone. Ideal para leads que preferem falar.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-voice">Voz PT-PT</span>
+        <span class="scenario-tag tag-auto">24/7</span>
+        <span class="scenario-tag tag-nocrm">Zero CRM</span>
+      </div>
+    </div>
+
+    <!-- C6 -->
+    <div class="scenario-card medium">
+      <span class="scenario-priority priority-medium">Médio</span>
+      <div class="scenario-id">C6 · Fase 2</div>
+      <h4>Follow-up Pós-Visita</h4>
+      <p>Após a visita, SMS automático de satisfação: "Gostou do imóvel? Quer agendar nova visita?" Recolhe feedback e mantém o lead quente.</p>
+      <div class="scenario-tags">
+        <span class="scenario-tag tag-sms">SMS</span>
+        <span class="scenario-tag tag-auto">Automático</span>
+        <span class="scenario-tag tag-phase">Pós-Visita</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA (dark section) -->
+<div class="system-section fade-in">
+  <div class="system-inner">
+    <div class="system-header">
+      <div class="hero-badge" style="margin-bottom: 1rem;">Sistema Multicanal</div>
+      <div class="system-title">Como funciona o fluxo principal</div>
+      <div class="system-subtitle">Cenário C1 — uma chamada perdida ao sábado à tarde</div>
+    </div>
+
+    <div class="flow-grid">
+      <div>
+        <div class="flow-step">
+          <div class="flow-number">1</div>
+          <div class="flow-content">
+            <h4>Lead liga para o escritório</h4>
+            <p>Sábado, 15h30. Ninguém atende. O sistema detecta a chamada perdida automaticamente (via Zadarma).</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">2</div>
+          <div class="flow-content">
+            <h4>SMS automático em 30 segundos</h4>
+            <p>"Obrigado por contactar a Coldwell Banker SouthBay. Vimos que não conseguimos atender. Clique aqui para agendar callback, iniciar chat ou ver imóveis."</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">3</div>
+          <div class="flow-content">
+            <h4>SmartLink com 3 opções</h4>
+            <p>O link leva a uma página com: (a) Pedir callback, (b) Chat com agente IA, (c) Ver imóveis disponíveis. O lead escolhe como quer ser contactado.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">4</div>
+          <div class="flow-content">
+            <h4>Qualificação + Agendamento</h4>
+            <p>Via chat ou callback, o sistema qualifica (tipo de imóvel, orçamento, timeline) e propõe visita. Dados enviados ao consultor por email/notificação.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">5</div>
+          <div class="flow-content">
+            <h4>Consultor recebe lead qualificada</h4>
+            <p>Segunda-feira de manhã, o consultor tem um resumo completo: nome, telefone, tipo de imóvel pretendido, orçamento e horário preferido para visita.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="channels-panel">
+        <div class="cap-title">Canais Disponíveis</div>
+        <div class="cap-item">
+          <div class="cap-icon">💬</div>
+          <div class="cap-text">SMS automático com SmartLink (Fase 1)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🤖</div>
+          <div class="cap-text">Chat Agent no site CB SouthBay (Fase 1)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🌙</div>
+          <div class="cap-text">Cobertura after-hours 24/7 (Fase 1)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">📧</div>
+          <div class="cap-text">Notificações email para consultores (Fase 1)</div>
+        </div>
+
+        <div class="cap-title" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">Fase 2 — Extensões</div>
+        <div class="cap-item">
+          <div class="cap-icon">🎙️</div>
+          <div class="cap-text">MarIA — Assistente Voz PT-PT inbound</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">📊</div>
+          <div class="cap-text">Reactivação de leads frios (CSV/API)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">⏰</div>
+          <div class="cap-text">Escalonamento automático (2-4h)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">📅</div>
+          <div class="cap-text">Google Calendar em tempo real</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🔗</div>
+          <div class="cap-text">Integração Casafari (quando disponível)</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="color: rgba(255,255,255,0.4); font-size: 0.75rem; text-align: center; margin-top: 2rem;">
+      Fase 1 funciona sem qualquer acesso ao CRM Casafari. Os dados são geridos internamente via HubSpot e notificações directas. A integração Casafari será adicionada assim que a CB Portugal autorizar acesso à API.
+    </p>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div style="padding: 3rem 2rem;" class="fade-in">
+  <div class="demo-banner" id="demo">
+    <h3>Experimente o Chat Agent agora mesmo</h3>
+    <p>Fale com o tIAgo — o nosso consultor comercial IA — directamente nesta página. Clique no ícone no canto inferior direito, ou use o botão abaixo para experimentar a MarIA (voz).</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_0501kk2x1t24evf8msj67h99b1zq" target="_blank" class="demo-btn">🎙️ Falar com MarIA (Voz)</a>
+    </div>
+    <div style="margin-top:1.5rem; text-align:left; display:inline-block; background:rgba(255,255,255,0.08); border-radius:12px; padding:1.2rem 1.5rem;">
+      <div style="color:rgba(255,255,255,0.6); font-size:0.75rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.6rem;">💡 Experimente perguntar ao tIAgo:</div>
+      <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; line-height:1.8;">
+        "Quero saber mais sobre o sistema de SMS automático"<br>
+        "Como funciona o chat agent no site?"<br>
+        "Quanto custa o plano piloto?"<br>
+        "Posso testar sem compromisso?"
+      </div>
+    </div>
+    <p style="color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 1rem;">O tIAgo está disponível 24/7 nesta página (ícone no canto inferior direito)</p>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<section style="padding: 3rem 2rem;" class="fade-in">
+  <div style="max-width:900px; margin:0 auto; display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; text-align:center;">
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#002D5F;">93%</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">dos consumidores esperam resposta em menos de 10 minutos ao contactar uma empresa</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">HubSpot, 2025</div>
+    </div>
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#0D9488;">4.2×</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">mais probabilidade de converter leads quando contactadas nos primeiros 5 minutos</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">InsideSales / MIT, Lead Response Study</div>
+    </div>
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#B8860B;">30s</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">tempo de resposta do nosso sistema — de chamada perdida a SMS com SmartLink</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">AiParaTi — dados internos</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING -->
+<section class="fade-in">
+  <span class="section-label">Investimento</span>
+  <h2 class="section-title">Planos modulares, sem risco</h2>
+  <p class="section-subtitle">Comece com o piloto gratuito. Escale conforme os resultados. Sem surpresas.</p>
+
+  <div class="pricing-grid">
+    <!-- PILOTO -->
+    <div class="pricing-card pilot">
+      <div class="pricing-pilot-badge">COMECE AQUI</div>
+      <div class="pricing-name">Piloto</div>
+      <div class="pricing-price">0€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup: 0€ · 30 dias</div>
+      <ul class="pricing-features">
+        <li>50 SMS automáticos incluídos</li>
+        <li>Cobertura after-hours (SMS)</li>
+        <li>SmartLink básico (callback/chat)</li>
+        <li>Notificações email para equipa</li>
+        <li>Painel de métricas básico</li>
+        <li>Suporte por email</li>
+      </ul>
+      <div class="pricing-commitment">30 dias · Sem compromisso</div>
+    </div>
+
+    <!-- ESSENCIAL -->
+    <div class="pricing-card">
+      <div class="pricing-name">Essencial</div>
+      <div class="pricing-price">197€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 490€</div>
+      <ul class="pricing-features">
+        <li>200 SMS/mês incluídos</li>
+        <li>Chat Agent no site (widget)</li>
+        <li>Cobertura after-hours 24/7</li>
+        <li>SmartLink completo</li>
+        <li>Integração Google Calendar</li>
+        <li>Notificações equipa + dashboard</li>
+        <li>Formação 1h + suporte prioritário</li>
+      </ul>
+      <div class="pricing-commitment">Mínimo 3 meses</div>
+    </div>
+
+    <!-- AVANÇADO -->
+    <div class="pricing-card featured">
+      <div class="pricing-badge">RECOMENDADO</div>
+      <div class="pricing-name">Avançado</div>
+      <div class="pricing-price">397€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 990€</div>
+      <ul class="pricing-features">
+        <li>Tudo do Essencial +</li>
+        <li>Reactivação leads frios (300/mês)</li>
+        <li>Escalonamento automático (2-4h)</li>
+        <li>Follow-up pós-visita automático</li>
+        <li>Dashboard analytics avançado</li>
+        <li>Integração Casafari (quando disponível)</li>
+        <li>Formação 2h + account manager</li>
+      </ul>
+      <div class="pricing-commitment">Mínimo 3 meses</div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pricing-card">
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-price">697€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 1.990€</div>
+      <ul class="pricing-features">
+        <li>Tudo do Avançado +</li>
+        <li>MarIA Voz Inbound (100 min/mês)</li>
+        <li>Voz Outbound (150 min/mês)</li>
+        <li>Integração Idealista + Imovirtual</li>
+        <li>API dedicada + webhooks custom</li>
+        <li>Account manager dedicado</li>
+        <li>Formação 4h + onboarding equipa</li>
+        <li>SLA prioritário (4h resposta)</li>
+      </ul>
+      <div class="pricing-commitment">Mínimo 6 meses</div>
+    </div>
+  </div>
+
+  <p style="text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:2rem; max-width:700px; margin-left:auto; margin-right:auto;">
+    Todos os preços em EUR + IVA (23%). SMS extra: €0,08/SMS. Minutos voz extra: €0,12/min. Sem fidelização após período mínimo — cancele com 30 dias de aviso.
+  </p>
+</section>
+
+
+<!-- ROI -->
+<section class="fade-in">
+  <span class="section-label">Retorno</span>
+  <h2 class="section-title">Uma venda extra paga 2 anos de serviço</h2>
+  <p class="section-subtitle">Estimativa conservadora baseada na operação da Coldwell Banker SouthBay.</p>
+
+  <div class="roi-card">
+    <div class="roi-grid">
+      <div class="roi-column">
+        <h4>Dados Reais</h4>
+        <p class="roi-line">Valor médio de transacção: ~200.000€</p>
+        <p class="roi-line">Comissão imobiliária (5%): ~10.000€</p>
+        <p class="roi-line">Parte da agência (~50%): ~5.000€</p>
+        <p class="roi-line">Investimento mensal (Avançado): 397€</p>
+        <p class="roi-line">Custo anual: 4.764€ + 990€ setup = 5.754€</p>
+        <p class="roi-line highlight" style="color: var(--ai-teal); font-size:1.1rem; margin-top:0.5rem;">≈ 1 venda extra paga o serviço inteiro</p>
+      </div>
+      <div class="roi-divider"></div>
+      <div class="roi-column" style="text-align: center;">
+        <h4>Com o Piloto Gratuito</h4>
+        <div class="roi-big" style="font-size: 2.2rem;">Risco = 0€</div>
+        <p class="roi-line">30 dias para provar o valor</p>
+        <p class="roi-line" style="margin-top: 1.5rem;">Se o sistema ajudar a recuperar apenas</p>
+        <div class="roi-big" style="color: var(--cb-gold); font-size: 2rem;">+2 vendas/ano</div>
+        <p class="roi-line">o ROI é superior a 200%</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align: center; color: #94a3b8; font-size: 0.75rem; margin-top: 1.5rem;">
+    Nota: Estimativas conservadoras. O ROI real depende do volume de leads, taxa de conversão e valor médio das transacções.
+  </p>
+</section>
+
+
+<!-- TECNOLOGIA -->
+<section class="fade-in">
+  <span class="section-label">Tecnologia</span>
+  <h2 class="section-title">Infra-estrutura fiável, segura e independente</h2>
+  <p class="section-subtitle">Todos os componentes operacionais. Sem dependência de CRM externo na Fase 1.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h4>SMS: Zadarma + Webhooks</h4>
+      <p>SMS automáticos disparados via webhook em menos de 30 segundos. Número PT fixo activo (+351 308 800 522).</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>Chat Agent: ElevenLabs ConvAI</h4>
+      <p>Widget de chat inteligente com LLM Gemini 2.5 Flash. Qualifica leads, responde perguntas e agenda visitas — tudo por texto.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>Voz: ElevenLabs Turbo v2.5</h4>
+      <p>Voz "Marta" — PT-PT nativo, warm e confiante. Latência ultra-baixa para conversas naturais por telefone.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>Backend: Vercel Serverless</h4>
+      <p>API routes para webhooks, notificações e integrações. Deploy automático, 99.9% uptime, escalável.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>CRM Interno: HubSpot</h4>
+      <p>Gestão de leads independente do Casafari. Todos os dados ficam centralizados e acessíveis à equipa SouthBay.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card" style="border-left-color: var(--cb-gold);">
+      <h4>RGPD e Privacidade</h4>
+      <p>Consentimento explícito em cada interacção. Dados processados na UE (Frankfurt). Encriptação AES-256. Direito ao apagamento garantido.</p>
+      <span class="tech-badge">EU Data Residency</span>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="fade-in">
+  <span class="section-label">Implementação</span>
+  <h2 class="section-title">Roadmap de 3 fases</h2>
+  <p class="section-subtitle">Piloto operacional em 1-2 semanas. Sistema completo em 8-10 semanas.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 1-2</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Fase 1: Piloto — Quick Wins</h4>
+        <p>SMS callback para chamadas perdidas (C1). Cobertura after-hours (C7). SmartLink básico. Sem necessidade de acesso ao CRM. A equipa pode testar com leads reais em dias.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 3-5</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Fase 2: Expansão — Chat + Reactivação</h4>
+        <p>Chat Agent no site (C2). Reactivação de leads via CSV (C3). Google Calendar em tempo real. Dashboard analytics. Formação à equipa.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 6-10</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Fase 3: Automação Total</h4>
+        <p>Escalonamento automático (C4). MarIA voz inbound (C5). Follow-up pós-visita (C6). Integração Casafari (se disponível). Operação autónoma com relatórios semanais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section fade-in">
+  <div class="contact-inner">
+    <h2>Sacha, pronto para não perder mais nenhuma lead?</h2>
+    <p>O piloto gratuito está pronto para activar. 30 dias, 50 SMS, zero risco.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:1.5rem; flex-wrap:wrap;">
+      <a href="mailto:bilal.machraa@aiparati.pt?subject=Activar%20Piloto%20CB%20SouthBay" style="display:inline-flex; align-items:center; gap:0.5rem; background:linear-gradient(135deg, #0D9488, #0F766E); color:white; padding:1rem 2rem; border-radius:50px; font-weight:700; font-size:1.05rem; text-decoration:none; box-shadow:0 4px 20px rgba(13,148,136,0.3); transition:all 0.3s ease;">🚀 Activar Piloto Gratuito</a>
+      <a href="mailto:bilal.machraa@aiparati.pt?subject=Agendar%20Demo%20CB%20SouthBay" style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.12); border:2px solid var(--cb-light-gold); color:var(--cb-light-gold); padding:1rem 2rem; border-radius:50px; font-weight:700; font-size:1.05rem; text-decoration:none; transition:all 0.3s ease;">📅 Agendar Reunião</a>
+    </div>
+    <p style="color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:2rem;">⏰ Piloto gratuito disponível até 15 de Abril 2026 · Activação em 48h</p>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;">
+      <div class="contact-card">
+        <div class="contact-name">Bilal Machraa</div>
+        <div class="contact-role">AiParaTi — Soluções de Inteligência Artificial</div>
+        <div class="contact-info">
+          bilal.machraa@aiparati.pt<br>
+          +351 918 911 308<br>
+          aiparati.pt
+        </div>
+      </div>
+      <div class="contact-card" style="border-color: rgba(184,134,11,0.3);">
+        <div class="contact-name" style="font-size:0.85rem; color: var(--cb-gray);">Proposta preparada para</div>
+        <div class="contact-role" style="font-weight:600; color: var(--cb-white);">Sacha Fischietti · Broker / Owner</div>
+        <div class="contact-role">Miriam Tavares · Operations Manager</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  AiParaTi © 2026 · Proposta v2.0 confidencial — Coldwell Banker SouthBay · Todos os preços em EUR + IVA · Válida por 30 dias · Março 2026
+</div>
+
+<!-- tIAgo WIDGET -->
+<div class="tiago-popup-hint" id="tiagoHint">
+  <button class="close-hint" onclick="document.getElementById('tiagoHint').style.display='none'">×</button>
+  <strong>Olá! Sou o tIAgo 👋</strong><br>
+  <span style="font-size:0.8rem;">Consultor comercial da AiParaTi. Posso explicar-lhe os cenários, preços ou como funciona o sistema. Clique no ícone abaixo!</span>
+</div>
+
+<div class="tiago-widget-wrapper">
+  <elevenlabs-convai agent-id="agent_2201kk83syj6fk1r11fyw9k471rt"></elevenlabs-convai>
+</div>
+<script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+
+<!-- Scroll animation -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

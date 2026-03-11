@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/api/cb-southbay",
+      "methods": ["POST", "GET", "OPTIONS"],
+      "dest": "/api/cb-southbay.js"
+    },
+    {
+      "src": "/api/sofia-report",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/sofia-report.js"
+    },
+    {
+      "src": "/api/check-availability",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/check-availability.js"
+    },
+    {
+      "src": "/api/book-meeting",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/book-meeting.js"
+    },
+    {
+      "src": "/api/enrich-lead",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/enrich-lead.js"
+    },
+    {
+      "src": "/api/lead-webhook",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/lead-webhook.js"
+    },
+    {
+      "src": "/api/google-auth",
+      "methods": ["GET"],
+      "dest": "/api/google-auth.js"
+    },
+    {
+      "src": "/api/google-callback",
+      "methods": ["GET"],
+      "dest": "/api/google-callback.js"
+    },
+    {
+      "src": "/api/send-email",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/send-email.js"
+    },
+    {
+      "src": "/api/research-company",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/research-company.js"
+    },
+    {
+      "src": "/api/post-call-webhook",
+      "methods": ["POST", "OPTIONS"],
+      "dest": "/api/post-call-webhook.js"
+    }
+  ]
+}

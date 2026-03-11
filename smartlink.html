@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coldwell Banker SouthBay — Estamos aqui para si</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  :root {
+    --cb-blue: #002D5F;
+    --cb-gold: #B8860B;
+    --teal: #0D9488;
+    --dark: #0F172A;
+    --gray: #64748B;
+    --light: #F8FAFC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); min-height: 100vh; }
+
+  .header {
+    background: var(--cb-blue);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    color: white;
+  }
+  .header h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .header p { font-size: 0.8rem; opacity: 0.7; }
+
+  .main { max-width: 480px; margin: 0 auto; padding: 1.5rem; }
+
+  .message-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .message-card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .message-card h2 { font-size: 1.2rem; color: var(--cb-blue); margin-bottom: 0.5rem; }
+  .message-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+
+  /* Lead Context Card - shown when we have lead data */
+  .lead-context {
+    background: linear-gradient(135deg, #f0fdfa, white);
+    border: 2px solid var(--teal);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    display: none;
+  }
+  .lead-context.active { display: block; }
+  .lead-context .portal-badge {
+    display: inline-block;
+    background: rgba(13,148,136,0.1);
+    color: var(--teal);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+  .lead-context .property-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+  .lead-context .lead-detail {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+  .lead-context .listing-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .lead-context .listing-link:hover { text-decoration: underline; }
+
+  .actions { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; }
+
+  .action-btn {
+    display: flex; align-items: center; gap: 1rem;
+    background: white; border-radius: 14px; padding: 1.2rem 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    text-decoration: none; color: var(--dark);
+    transition: all 0.2s; border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .action-btn.primary { border-color: var(--teal); background: linear-gradient(135deg, rgba(13,148,136,0.05), white); }
+  .action-btn .btn-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .btn-callback .btn-icon { background: rgba(13,148,136,0.1); }
+  .btn-chat .btn-icon { background: rgba(99,102,241,0.1); }
+  .btn-whatsapp .btn-icon { background: rgba(37,211,102,0.1); }
+  .action-btn h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.15rem; }
+  .action-btn p { font-size: 0.8rem; color: var(--gray); margin: 0; }
+
+  /* Quick Callback - simplified when we have data */
+  .quick-callback {
+    display: none;
+    background: white; border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06); margin-bottom: 1.5rem;
+  }
+  .quick-callback.active { display: block; }
+  .quick-callback h3 { font-size: 1rem; color: var(--cb-blue); margin-bottom: 0.5rem; }
+  .quick-callback .prefilled-info {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+  }
+  .quick-callback .prefilled-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+  }
+  .quick-callback .prefilled-label { color: var(--gray); }
+  .quick-callback .prefilled-value { font-weight: 600; }
+  .quick-callback .edit-link {
+    display: block;
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--teal);
+    cursor: pointer;
+    margin-top: 0.3rem;
+    text-decoration: none;
+  }
+
+  /* Full Callback Form */
+  .callback-form {
+    display: none;
+    background: white; border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06); margin-bottom: 1.5rem;
+  }
+  .callback-form.active { display: block; }
+  .callback-form h3 { font-size: 1rem; color: var(--cb-blue); margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.3rem; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.8rem; border: 1.5px solid #E2E8F0;
+    border-radius: 10px; font-size: 0.9rem; font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--teal);
+  }
+  .submit-btn {
+    width: 100%; padding: 1rem; background: var(--teal); color: white;
+    border: none; border-radius: 12px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .submit-btn:hover { background: #0F766E; }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Success state */
+  .success-card {
+    display: none; background: white; border-radius: 16px; padding: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06); text-align: center;
+  }
+  .success-card.active { display: block; }
+  .success-card .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-card h2 { color: var(--teal); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .success-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.5; }
+
+  .trust-badges {
+    display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .trust-badge {
+    background: white; border-radius: 20px; padding: 0.4rem 0.8rem;
+    font-size: 0.7rem; color: var(--gray); box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .footer { text-align: center; padding: 1.5rem; }
+  .footer p { font-size: 0.75rem; color: #94A3B8; }
+  .footer a { color: var(--cb-gold); text-decoration: none; }
+
+  /* Chat Widget Overlay */
+  .chat-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 9999; justify-content: center; align-items: flex-end;
+  }
+  .chat-overlay.active { display: flex; }
+  .chat-panel {
+    background: white; width: 100%; max-width: 480px; height: 85vh;
+    border-radius: 20px 20px 0 0; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .chat-header {
+    background: var(--cb-blue); color: white; padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .chat-header h3 { font-size: 0.95rem; }
+  .chat-close {
+    background: rgba(255,255,255,0.2); border: none; color: white;
+    width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+  }
+  .chat-body { flex: 1; overflow: hidden; }
+  .chat-body elevenlabs-convai {
+    --elevenlabs-convai-widget-width: 100% !important;
+    --elevenlabs-convai-widget-height: 100% !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Coldwell Banker SouthBay</h1>
+  <p id="headerSubtitle">Obrigado por nos contactar</p>
+</div>
+
+<div class="main">
+  <!-- Personalized Message (when we have lead context) -->
+  <div class="message-card" id="messageCard">
+    <div class="icon" id="msgIcon">&#x1F44B;</div>
+    <h2 id="msgTitle">Lamentamos nao ter conseguido atender</h2>
+    <p id="msgBody">A sua chamada e importante para nos. Escolha como prefere ser contactado:</p>
+  </div>
+
+  <!-- Lead Context Card (property info from portal) -->
+  <div class="lead-context" id="leadContext">
+    <div class="portal-badge" id="portalBadge"></div>
+    <div class="property-name" id="propertyName"></div>
+    <div class="lead-detail" id="leadDetail"></div>
+    <a class="listing-link" id="listingLink" href="#" target="_blank" style="display:none;">Ver anuncio &#x2192;</a>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions" id="actionButtons">
+    <div class="action-btn primary btn-callback" onclick="showCallbackForm()">
+      <div class="btn-icon">&#x1F4DE;</div>
+      <div>
+        <h3 id="callbackBtnTitle">Pedir Callback</h3>
+        <p id="callbackBtnDesc">Ligamos-lhe no horario que preferir</p>
+      </div>
+    </div>
+
+    <div class="action-btn btn-chat" onclick="openChat()">
+      <div class="btn-icon">&#x1F4AC;</div>
+      <div>
+        <h3>Chat com Assistente</h3>
+        <p>Fale agora via texto com o nosso assistente</p>
+      </div>
+    </div>
+
+    <a class="action-btn btn-whatsapp" href="" id="whatsappBtn" target="_blank" style="display:none;">
+      <div class="btn-icon">&#x1F4F1;</div>
+      <div>
+        <h3>WhatsApp</h3>
+        <p>Envie-nos mensagem pelo WhatsApp</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Quick Callback (simplified, when we have name + phone) -->
+  <div class="quick-callback" id="quickCallback">
+    <h3>&#x1F4DE; Confirmar callback</h3>
+    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem;">Ja temos os seus dados. Basta escolher o horario:</p>
+    <div class="prefilled-info">
+      <div class="prefilled-row">
+        <span class="prefilled-label">Nome:</span>
+        <span class="prefilled-value" id="qcName"></span>
+      </div>
+      <div class="prefilled-row">
+        <span class="prefilled-label">Telefone:</span>
+        <span class="prefilled-value" id="qcPhone"></span>
+      </div>
+      <div class="prefilled-row" id="qcPropertyRow" style="display:none;">
+        <span class="prefilled-label">Imovel:</span>
+        <span class="prefilled-value" id="qcProperty"></span>
+      </div>
+      <a class="edit-link" onclick="switchToFullForm();return false;">Editar dados</a>
+    </div>
+    <form onsubmit="submitQuickCallback(event)">
+      <div class="form-group">
+        <label>Melhor horario para contacto</label>
+        <select id="qcTime">
+          <option value="asap" selected>O mais rapido possivel</option>
+          <option value="morning">Manha (9h-12h)</option>
+          <option value="afternoon">Tarde (12h-17h)</option>
+          <option value="evening">Final de tarde (17h-19h)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea id="qcMessage" rows="2" placeholder="Algum detalhe que queira partilhar..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="qcSubmitBtn">Confirmar Callback</button>
+    </form>
+    <p style="text-align:center;margin-top:0.8rem;">
+      <a href="#" onclick="hideCallbackForm();return false;" style="color:var(--gray);font-size:0.8rem;text-decoration:none;">&#x2190; Voltar as opcoes</a>
+    </p>
+  </div>
+
+  <!-- Full Callback Form (fallback or when editing) -->
+  <div class="callback-form" id="callbackForm">
+    <h3>&#x1F4DE; Pedir que liguemos de volta</h3>
+    <form onsubmit="submitCallback(event)">
+      <div class="form-group">
+        <label>O seu nome</label>
+        <input type="text" id="cbName" placeholder="Nome completo" required>
+      </div>
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="tel" id="cbPhone" placeholder="+351 9XX XXX XXX" required>
+      </div>
+      <div class="form-group">
+        <label>Melhor horario para contacto</label>
+        <select id="cbTime">
+          <option value="morning">Manha (9h-12h)</option>
+          <option value="afternoon" selected>Tarde (12h-17h)</option>
+          <option value="evening">Final de tarde (17h-19h)</option>
+          <option value="asap">O mais rapido possivel</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Interesse (opcional)</label>
+        <select id="cbInterest">
+          <option value="">Seleccione...</option>
+          <option value="compra">Quero comprar imovel</option>
+          <option value="venda">Quero vender imovel</option>
+          <option value="arrendamento">Arrendamento</option>
+          <option value="avaliacao">Avaliacao de imovel</option>
+          <option value="outro">Outro assunto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea id="cbMessage" rows="2" placeholder="Algum detalhe que queira partilhar..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Pedir Callback</button>
+    </form>
+    <p style="text-align:center;margin-top:0.8rem;">
+      <a href="#" onclick="hideCallbackForm();return false;" style="color:var(--gray);font-size:0.8rem;text-decoration:none;">&#x2190; Voltar as opcoes</a>
+    </p>
+  </div>
+
+  <!-- Success -->
+  <div class="success-card" id="successCard">
+    <div class="icon">&#x2705;</div>
+    <h2>Pedido recebido!</h2>
+    <p>Um dos nossos consultores ira contacta-lo <strong id="successTime">brevemente</strong>. Obrigado pela sua preferencia.</p>
+    <p style="margin-top:1rem;font-size:0.85rem;color:var(--teal);" id="successRef"></p>
+  </div>
+
+  <!-- Trust -->
+  <div class="trust-badges">
+    <span class="trust-badge">&#x1F512; Dados protegidos (RGPD)</span>
+    <span class="trust-badge">&#x23F1; Resposta em minutos</span>
+    <span class="trust-badge">&#x1F3E0; Desde 2018</span>
+  </div>
+</div>
+
+<!-- Chat Overlay -->
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-panel">
+    <div class="chat-header">
+      <h3>&#x1F4AC; Chat — CB SouthBay</h3>
+      <button class="chat-close" onclick="closeChat()">&#xD7;</button>
+    </div>
+    <div class="chat-body">
+      <elevenlabs-convai agent-id="agent_2201kk83syj6fk1r11fyw9k471rt"></elevenlabs-convai>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Coldwell Banker SouthBay &middot; <a href="tel:+351308800522">+351 308 800 522</a></p>
+  <p style="margin-top:0.3rem;">Powered by <a href="https://aiparati.pt" target="_blank">AiParaTi</a></p>
+</div>
+
+<script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+<script>
+  // Parse URL params — now with full lead context
+  const params = new URLSearchParams(window.location.search);
+  const lead = {
+    phone: params.get('p') || params.get('phone') || '',
+    source: params.get('s') || params.get('source') || 'direct',
+    ref: params.get('r') || '',
+    name: params.get('n') || '',
+    property: params.get('prop') || '',
+    portal: params.get('portal') || '',
+    email: params.get('e') || '',
+    interest: params.get('i') || '',
+    listingUrl: params.get('url') || ''
+  };
+
+  // Determine if we have rich context (from portal email)
+  const hasContext = !!(lead.name || lead.property);
+  const hasFullContext = !!(lead.name && lead.phone);
+
+  // ====== PERSONALIZE THE EXPERIENCE ======
+
+  if (hasContext) {
+    const firstName = lead.name ? lead.name.split(' ')[0] : '';
+
+    // Personalize greeting
+    const msgTitle = document.getElementById('msgTitle');
+    const msgBody = document.getElementById('msgBody');
+    const msgIcon = document.getElementById('msgIcon');
+
+    if (firstName) {
+      msgIcon.textContent = '👋';
+      msgTitle.textContent = 'Ola ' + firstName + '!';
+      if (lead.property) {
+        msgBody.textContent = 'Vimos o seu interesse e queremos ajuda-lo. Escolha como prefere ser contactado:';
+      } else {
+        msgBody.textContent = 'Obrigado pelo seu contacto. Escolha como prefere que o contactemos:';
+      }
+    }
+
+    // Show lead context card
+    if (lead.property || lead.portal) {
+      const ctx = document.getElementById('leadContext');
+      ctx.classList.add('active');
+
+      if (lead.portal) {
+        document.getElementById('portalBadge').textContent = 'via ' + lead.portal;
+        document.getElementById('portalBadge').style.display = 'inline-block';
+      }
+      if (lead.property) {
+        document.getElementById('propertyName').textContent = lead.property;
+      }
+      if (lead.listingUrl) {
+        const link = document.getElementById('listingLink');
+        link.href = lead.listingUrl;
+        link.style.display = 'inline-block';
+      }
+    }
+
+    // Personalize callback button
+    if (hasFullContext) {
+      document.getElementById('callbackBtnTitle').textContent = 'Confirmar Callback';
+      document.getElementById('callbackBtnDesc').textContent = 'Ja temos os seus dados — so confirmar';
+    }
+  }
+
+  // Pre-fill forms with whatever data we have
+  if (lead.phone) {
+    document.getElementById('cbPhone').value = lead.phone;
+  }
+  if (lead.name) {
+    document.getElementById('cbName').value = lead.name;
+  }
+  if (lead.interest) {
+    const interestMap = {
+      'compra': 'compra', 'venda': 'venda',
+      'arrendamento': 'arrendamento', 'avaliacao': 'avaliacao',
+      'visit_request': 'compra', 'contact_request': 'compra',
+      'info_request': 'outro'
+    };
+    const sel = document.getElementById('cbInterest');
+    const mapped = interestMap[lead.interest] || '';
+    if (mapped) sel.value = mapped;
+  }
+
+  // Track pageview with full context
+  fetch('https://aiparati-api.vercel.app/api/cb-southbay?action=track', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      event: 'smartlink_opened',
+      phone: lead.phone,
+      source: lead.source,
+      name: lead.name,
+      property: lead.property,
+      portal: lead.portal,
+      hasContext: hasContext,
+      timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent
+    })
+  }).catch(function(){});
+
+  // ====== FORM LOGIC ======
+
+  function showCallbackForm() {
+    document.getElementById('actionButtons').style.display = 'none';
+
+    if (hasFullContext) {
+      // Show simplified Quick Callback
+      document.getElementById('qcName').textContent = lead.name;
+      document.getElementById('qcPhone').textContent = lead.phone;
+      if (lead.property) {
+        document.getElementById('qcProperty').textContent = lead.property;
+        document.getElementById('qcPropertyRow').style.display = 'flex';
+      }
+      document.getElementById('quickCallback').classList.add('active');
+    } else {
+      // Show full form (pre-filled where possible)
+      document.getElementById('callbackForm').classList.add('active');
+    }
+    trackEvent('callback_form_opened');
+  }
+
+  function switchToFullForm() {
+    document.getElementById('quickCallback').classList.remove('active');
+    document.getElementById('callbackForm').classList.add('active');
+  }
+
+  function hideCallbackForm() {
+    document.getElementById('actionButtons').style.display = 'flex';
+    document.getElementById('callbackForm').classList.remove('active');
+    document.getElementById('quickCallback').classList.remove('active');
+  }
+
+  function openChat() {
+    document.getElementById('chatOverlay').classList.add('active');
+    trackEvent('chat_opened');
+  }
+
+  function closeChat() {
+    document.getElementById('chatOverlay').classList.remove('active');
+  }
+
+  // Quick callback submit (simplified)
+  async function submitQuickCallback(e) {
+    e.preventDefault();
+    var btn = document.getElementById('qcSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'A enviar...';
+
+    var data = {
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email,
+      preferred_time: document.getElementById('qcTime').value,
+      interest: lead.interest || '',
+      property: lead.property,
+      portal: lead.portal,
+      message: document.getElementById('qcMessage').value,
+      source: 'smartlink_callback',
+      original_source: lead.source,
+      ref: lead.ref,
+      listing_url: lead.listingUrl,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      var resp = await fetch('https://aiparati-api.vercel.app/api/cb-southbay?action=callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      var result = await resp.json();
+      showSuccess(data.preferred_time, result.ref);
+      trackEvent('callback_submitted');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Confirmar Callback';
+      alert('Ocorreu um erro. Por favor tente novamente ou ligue para +351 308 800 522.');
+    }
+  }
+
+  // Full form submit
+  async function submitCallback(e) {
+    e.preventDefault();
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'A enviar...';
+
+    var data = {
+      name: document.getElementById('cbName').value,
+      phone: document.getElementById('cbPhone').value,
+      preferred_time: document.getElementById('cbTime').value,
+      interest: document.getElementById('cbInterest').value,
+      message: document.getElementById('cbMessage').value,
+      property: lead.property,
+      portal: lead.portal,
+      source: 'smartlink_callback',
+      original_source: lead.source,
+      ref: lead.ref,
+      listing_url: lead.listingUrl,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      var resp = await fetch('https://aiparati-api.vercel.app/api/cb-southbay?action=callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      var result = await resp.json();
+      showSuccess(data.preferred_time, result.ref);
+      trackEvent('callback_submitted');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Pedir Callback';
+      alert('Ocorreu um erro. Por favor tente novamente ou ligue para +351 308 800 522.');
+    }
+  }
+
+  function showSuccess(preferredTime, ref) {
+    document.getElementById('callbackForm').classList.remove('active');
+    document.getElementById('quickCallback').classList.remove('active');
+    document.getElementById('messageCard').style.display = 'none';
+    document.getElementById('leadContext').style.display = 'none';
+    var successCard = document.getElementById('successCard');
+    successCard.classList.add('active');
+
+    var timeMap = {
+      'morning': 'amanha de manha (9h-12h)',
+      'afternoon': 'esta tarde (12h-17h)',
+      'evening': 'ao final da tarde (17h-19h)',
+      'asap': 'o mais rapido possivel'
+    };
+    document.getElementById('successTime').textContent = timeMap[preferredTime] || 'brevemente';
+
+    if (ref) {
+      document.getElementById('successRef').textContent = 'Ref: ' + ref;
+    }
+  }
+
+  function trackEvent(event) {
+    fetch('https://aiparati-api.vercel.app/api/cb-southbay?action=track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: event, phone: lead.phone, source: lead.source, name: lead.name, portal: lead.portal, timestamp: new Date().toISOString() })
+    }).catch(function(){});
+  }
+</script>
+</body>
+</html>

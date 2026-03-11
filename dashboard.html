@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiParaTi — Dashboard CB SouthBay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  :root {
+    --blue: #002D5F; --teal: #0D9488; --gold: #B8860B;
+    --dark: #0F172A; --gray: #64748B; --light: #F1F5F9; --white: #FFFFFF;
+    --green: #10B981; --red: #EF4444; --amber: #F59E0B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); }
+
+  .topbar {
+    background: var(--blue); color: white; padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar h1 { font-size: 1rem; font-weight: 600; }
+  .topbar .status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+  /* Stats Cards */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: white; border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 2rem; font-weight: 700; color: var(--dark); margin: 0.3rem 0; }
+  .stat-change { font-size: 0.8rem; font-weight: 500; }
+  .stat-change.up { color: var(--green); }
+  .stat-change.down { color: var(--red); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .tab {
+    padding: 0.8rem 1.5rem; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; border: none; background: none; color: var(--gray);
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+  }
+  .tab.active { color: var(--teal); border-bottom-color: var(--teal); background: rgba(13,148,136,0.04); }
+  .tab:hover { color: var(--dark); }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Table */
+  .table-wrap { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .table-header { padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--light); }
+  .table-header h3 { font-size: 0.95rem; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 0.8rem 1rem; text-align: left; font-size: 0.75rem; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: #FAFBFC; border-bottom: 1px solid var(--light); }
+  td { padding: 0.8rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--light); }
+  tr:hover td { background: #F8FAFC; }
+
+  .badge {
+    display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 600;
+  }
+  .badge-new { background: rgba(99,102,241,0.1); color: #6366F1; }
+  .badge-contacted { background: rgba(13,148,136,0.1); color: var(--teal); }
+  .badge-qualified { background: rgba(16,185,129,0.1); color: var(--green); }
+  .badge-lost { background: rgba(239,68,68,0.1); color: var(--red); }
+
+  .channel-icon { font-size: 1rem; }
+
+  /* Actions */
+  .action-btn {
+    padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid var(--light);
+    font-size: 0.75rem; cursor: pointer; background: white; color: var(--dark);
+    transition: all 0.2s;
+  }
+  .action-btn:hover { background: var(--teal); color: white; border-color: var(--teal); }
+
+  /* Test Panel */
+  .test-panel {
+    background: white; border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .test-panel h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; }
+  .test-row { display: flex; gap: 0.8rem; margin-bottom: 1rem; align-items: end; }
+  .test-input { flex: 1; }
+  .test-input label { display: block; font-size: 0.75rem; color: var(--gray); margin-bottom: 0.3rem; }
+  .test-input input {
+    width: 100%; padding: 0.7rem; border: 1.5px solid #E2E8F0;
+    border-radius: 8px; font-size: 0.85rem;
+  }
+  .test-btn {
+    padding: 0.7rem 1.5rem; background: var(--teal); color: white;
+    border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+    white-space: nowrap; font-size: 0.85rem;
+  }
+  .test-btn:hover { background: #0F766E; }
+
+  .log-output {
+    background: #0F172A; color: #94A3B8; border-radius: 8px;
+    padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.8rem;
+    max-height: 300px; overflow-y: auto; white-space: pre-wrap;
+    margin-top: 1rem;
+  }
+  .log-output .success { color: var(--green); }
+  .log-output .error { color: var(--red); }
+  .log-output .info { color: var(--teal); }
+
+  /* Config */
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .config-card {
+    background: white; border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .config-card h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; color: var(--blue); }
+  .config-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--light); font-size: 0.8rem; }
+  .config-item:last-child { border: none; }
+  .config-label { color: var(--gray); }
+  .config-value { font-weight: 500; }
+  .config-status { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .config-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--amber); }
+  .dot-red { background: var(--red); }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .config-grid { grid-template-columns: 1fr; }
+    .test-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>AiParaTi · CB SouthBay Dashboard</h1>
+  <div class="status">
+    <div class="status-dot"></div>
+    <span>Sistema Activo</span>
+    <span style="opacity:0.5;margin-left:1rem;" id="clock"></span>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-label">SmartLinks Abertos</div>
+      <div class="stat-value" id="statOpened">—</div>
+      <div class="stat-change up" id="statOpenedChange"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Callbacks Pedidos</div>
+      <div class="stat-value" id="statCallbacks">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Chats Iniciados</div>
+      <div class="stat-value" id="statChats">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Taxa de Conversão</div>
+      <div class="stat-value" id="statConversion">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Leads Únicos</div>
+      <div class="stat-value" id="statUnique">—</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('leads')">Leads</button>
+    <button class="tab" onclick="switchTab('events')">Eventos</button>
+    <button class="tab" onclick="switchTab('test')">Testar Sistema</button>
+    <button class="tab" onclick="switchTab('config')">Configuração</button>
+  </div>
+
+  <!-- Leads Panel -->
+  <div class="panel active" id="panel-leads">
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>Leads Recentes</h3>
+        <button class="action-btn" onclick="refreshData()">🔄 Actualizar</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Telefone</th>
+            <th>Canal</th>
+            <th>Evento</th>
+            <th>Origem</th>
+            <th>Acção</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTable">
+          <tr><td colspan="6" style="text-align:center;color:var(--gray);padding:2rem;">A carregar dados...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Events Panel -->
+  <div class="panel" id="panel-events">
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>Timeline de Eventos</h3>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Hora</th><th>Evento</th><th>Telefone</th><th>Origem</th><th>Detalhes</th></tr>
+        </thead>
+        <tbody id="eventsTable">
+          <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:2rem;">A carregar...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Test Panel -->
+  <div class="panel" id="panel-test">
+    <div class="test-panel">
+      <h3>🧪 Testar Fluxo de Chamada Perdida (C1)</h3>
+      <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem;">Simula uma chamada perdida e dispara todo o fluxo: SMS → SmartLink → Notificação ao consultor.</p>
+      <div class="test-row">
+        <div class="test-input">
+          <label>Número de telefone</label>
+          <input type="tel" id="testPhone" placeholder="+351918911308" value="+351918911308">
+        </div>
+        <div class="test-input">
+          <label>Origem</label>
+          <input type="text" id="testSource" placeholder="test_manual" value="test_dashboard">
+        </div>
+        <button class="test-btn" onclick="testMissedCall()">🚀 Testar C1</button>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">💬 Testar Callback Request</h3>
+      <div class="test-row">
+        <div class="test-input">
+          <label>Nome</label>
+          <input type="text" id="testName" placeholder="Teste Lead" value="Teste Lead">
+        </div>
+        <div class="test-input">
+          <label>Telefone</label>
+          <input type="tel" id="testCBPhone" placeholder="+351918911308" value="+351918911308">
+        </div>
+        <button class="test-btn" onclick="testCallback()">📞 Testar Callback</button>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">📊 Testar Analytics</h3>
+      <div class="test-row">
+        <button class="test-btn" onclick="testAnalytics()">📈 Ver Stats SmartLink</button>
+        <button class="test-btn" style="background:var(--blue);" onclick="testEndpoints()">🔍 Health Check</button>
+      </div>
+
+      <div class="log-output" id="logOutput">Pronto para testes...</div>
+    </div>
+  </div>
+
+  <!-- Config Panel -->
+  <div class="panel" id="panel-config">
+    <div class="config-grid">
+      <div class="config-card">
+        <h4>🔧 Serviços</h4>
+        <div class="config-item">
+          <span class="config-label">SMS (Zadarma)</span>
+          <span class="config-status" id="configSMS"><span class="config-dot dot-green"></span> Activo</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Email (Resend)</span>
+          <span class="config-status"><span class="config-dot dot-green"></span> Activo</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">CRM (HubSpot)</span>
+          <span class="config-status"><span class="config-dot dot-green"></span> Activo</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Chat Agent (tIAgo)</span>
+          <span class="config-status"><span class="config-dot dot-green"></span> Activo</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Voz (MarIA)</span>
+          <span class="config-status"><span class="config-dot dot-green"></span> Activo</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Calendar (Google)</span>
+          <span class="config-status"><span class="config-dot dot-amber"></span> Fase 2</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Casafari CRM</span>
+          <span class="config-status"><span class="config-dot dot-red"></span> Bloqueado</span>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h4>📋 Endpoints</h4>
+        <div class="config-item">
+          <span class="config-label">Missed Call Webhook</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/api/cb-southbay?action=missed-call</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Callback Request</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/api/cb-southbay?action=callback</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">SmartLink Track</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/api/cb-southbay?action=track|stats</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Post-Call Webhook</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/api/post-call-webhook</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">SmartLink Page</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/smartlink.html</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Dashboard</span>
+          <span class="config-value" style="font-size:0.7rem;color:var(--teal);">/dashboard.html</span>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h4>📞 Configuração Zadarma</h4>
+        <p style="font-size:0.8rem;color:var(--gray);margin-bottom:0.8rem;">Para activar C1, configurar no painel Zadarma:</p>
+        <div class="config-item">
+          <span class="config-label">Webhook URL</span>
+          <span class="config-value" style="font-size:0.65rem;">https://aiparati-api.vercel.app/api/cb-southbay?action=missed-call</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Eventos</span>
+          <span class="config-value">NOTIFY_END</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Número PT</span>
+          <span class="config-value">+351 308 800 522</span>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h4>🤖 Agentes IA</h4>
+        <div class="config-item">
+          <span class="config-label">tIAgo (Comercial)</span>
+          <span class="config-value" style="font-size:0.65rem;">agent_2201kk83sy...</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">MarIA (CB Voice)</span>
+          <span class="config-value" style="font-size:0.65rem;">agent_0501kk2x1t...</span>
+        </div>
+        <div class="config-item">
+          <span class="config-label">Lia (Outbound)</span>
+          <span class="config-value" style="font-size:0.65rem;">agent_9701kk5byp...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = 'https://aiparati-api.vercel.app/api';
+
+// Clock
+setInterval(() => {
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-PT', { timeZone: 'Europe/Lisbon' });
+}, 1000);
+
+// Tab switching
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(`panel-${name}`).classList.add('active');
+}
+
+// Fetch data
+async function refreshData() {
+  try {
+    const resp = await fetch(`${API_BASE}/cb-southbay?action=stats&limit=50`);
+    const data = await resp.json();
+
+    // Update stats
+    document.getElementById('statOpened').textContent = data.stats?.smartlink_opened || 0;
+    document.getElementById('statCallbacks').textContent = data.stats?.callback_submitted || 0;
+    document.getElementById('statChats').textContent = data.stats?.chat_opened || 0;
+    document.getElementById('statConversion').textContent = data.stats?.conversion_rate || '0%';
+    document.getElementById('statUnique').textContent = data.stats?.unique_phones || 0;
+
+    // Update tables
+    const events = data.recent || [];
+    updateLeadsTable(events);
+    updateEventsTable(events);
+  } catch (e) {
+    console.error('Refresh failed:', e);
+  }
+}
+
+function updateLeadsTable(events) {
+  const uniqueLeads = {};
+  events.forEach(e => {
+    if (e.phone && !uniqueLeads[e.phone]) uniqueLeads[e.phone] = e;
+  });
+
+  const leads = Object.values(uniqueLeads);
+  const tbody = document.getElementById('leadsTable');
+
+  if (leads.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray);padding:2rem;">Sem leads registados. Use o painel de teste para simular.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = leads.map(l => `
+    <tr>
+      <td>${new Date(l.timestamp).toLocaleString('pt-PT', {timeZone:'Europe/Lisbon', hour:'2-digit', minute:'2-digit', day:'2-digit', month:'2-digit'})}</td>
+      <td style="font-weight:600;">${l.phone || '—'}</td>
+      <td>${getChannelIcon(l.event)}</td>
+      <td><span class="badge ${getBadgeClass(l.event)}">${l.event}</span></td>
+      <td>${l.source || '—'}</td>
+      <td>${l.phone ? `<a href="tel:${l.phone}" class="action-btn">📞 Ligar</a>` : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+function updateEventsTable(events) {
+  const tbody = document.getElementById('eventsTable');
+  if (events.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray);padding:2rem;">Sem eventos.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = events.map(e => `
+    <tr>
+      <td>${new Date(e.timestamp).toLocaleString('pt-PT', {timeZone:'Europe/Lisbon', hour:'2-digit', minute:'2-digit', second:'2-digit'})}</td>
+      <td><span class="badge ${getBadgeClass(e.event)}">${e.event}</span></td>
+      <td>${e.phone || '—'}</td>
+      <td>${e.source || '—'}</td>
+      <td style="font-size:0.75rem;color:var(--gray);">${e.userAgent ? e.userAgent.slice(0, 40) + '...' : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+function getChannelIcon(event) {
+  const map = { smartlink_opened: '🔗', callback_form_opened: '📋', callback_submitted: '📞', chat_opened: '💬' };
+  return map[event] || '📊';
+}
+
+function getBadgeClass(event) {
+  const map = { smartlink_opened: 'badge-new', callback_submitted: 'badge-qualified', chat_opened: 'badge-contacted' };
+  return map[event] || 'badge-new';
+}
+
+// Test functions
+function log(msg, type = '') {
+  const el = document.getElementById('logOutput');
+  const time = new Date().toLocaleTimeString('pt-PT');
+  el.innerHTML += `\n<span class="${type}">[${time}] ${msg}</span>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+async function testMissedCall() {
+  const phone = document.getElementById('testPhone').value;
+  const source = document.getElementById('testSource').value;
+  log(`🚀 Teste C1: Chamada perdida → ${phone}...`, 'info');
+
+  try {
+    const resp = await fetch(`${API_BASE}/cb-southbay?action=missed-call`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone, source })
+    });
+    const data = await resp.json();
+    log(`✅ Resultado: SMS ${data.sms?.success ? 'enviado' : 'falhou'} | HubSpot ${data.hubspot?.action || 'skip'} | SmartLink: ${data.smartlink?.slice(0, 60)}...`, data.sms?.success ? 'success' : 'error');
+    log(JSON.stringify(data, null, 2), 'info');
+  } catch (e) {
+    log(`❌ Erro: ${e.message}`, 'error');
+  }
+}
+
+async function testCallback() {
+  const name = document.getElementById('testName').value;
+  const phone = document.getElementById('testCBPhone').value;
+  log(`📞 Teste Callback: ${name} → ${phone}...`, 'info');
+
+  try {
+    const resp = await fetch(`${API_BASE}/cb-southbay?action=callback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, preferred_time: 'asap', interest: 'compra', source: 'test_dashboard' })
+    });
+    const data = await resp.json();
+    log(`✅ Ref: ${data.ref} | HubSpot: ${data.hubspot?.action || 'skip'} | Email: ${data.notification?.sent ? 'enviado' : 'falhou'}`, 'success');
+  } catch (e) {
+    log(`❌ Erro: ${e.message}`, 'error');
+  }
+}
+
+async function testAnalytics() {
+  log('📊 A obter stats do SmartLink...', 'info');
+  try {
+    const resp = await fetch(`${API_BASE}/cb-southbay?action=stats&limit=20`);
+    const data = await resp.json();
+    log(`✅ Stats: ${JSON.stringify(data.stats, null, 2)}`, 'success');
+    log(`📋 Últimos ${data.recent?.length || 0} eventos disponíveis`, 'info');
+  } catch (e) {
+    log(`❌ Erro: ${e.message}`, 'error');
+  }
+}
+
+async function testEndpoints() {
+  log('🔍 Health check de todos os endpoints...', 'info');
+  const endpoints = [
+    { name: 'CB SouthBay (missed-call)', url: '/api/cb-southbay?action=missed-call', method: 'POST' },
+    { name: 'CB SouthBay (callback)', url: '/api/cb-southbay?action=callback', method: 'POST' },
+    { name: 'CB SouthBay (stats)', url: '/api/cb-southbay?action=stats', method: 'GET' },
+    { name: 'Send Email', url: '/api/send-email', method: 'POST' },
+    { name: 'Post-Call Webhook', url: '/api/post-call-webhook', method: 'POST' },
+  ];
+
+  for (const ep of endpoints) {
+    try {
+      const resp = await fetch(`https://aiparati-api.vercel.app${ep.url}`, {
+        method: ep.method === 'GET' ? 'GET' : 'OPTIONS'
+      });
+      log(`  ${resp.ok ? '✅' : '⚠️'} ${ep.name}: ${resp.status}`, resp.ok ? 'success' : 'error');
+    } catch (e) {
+      log(`  ❌ ${ep.name}: ${e.message}`, 'error');
+    }
+  }
+  log('Health check completo.', 'info');
+}
+
+// Initial load
+refreshData();
+setInterval(refreshData, 30000); // Refresh every 30s
+</script>
+</body>
+</html>

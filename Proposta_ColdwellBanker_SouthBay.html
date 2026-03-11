@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiParaTi — Proposta Coldwell Banker SouthBay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --cb-blue: #002D5F;
+    --cb-gold: #B8860B;
+    --cb-light-gold: #D4A843;
+    --cb-dark: #0A1628;
+    --cb-navy: #001A3A;
+    --cb-white: #FFFFFF;
+    --cb-cream: #FAF8F5;
+    --cb-gray: #6B7B8D;
+    --cb-light-gray: #E8ECF0;
+    --ai-teal: #0D9488;
+    --ai-green: #10B981;
+    --ai-cyan: #06B6D4;
+    --gradient-premium: linear-gradient(135deg, var(--cb-blue) 0%, var(--cb-navy) 50%, #0D2B4A 100%);
+    --gradient-gold: linear-gradient(135deg, var(--cb-gold) 0%, var(--cb-light-gold) 100%);
+    --shadow-soft: 0 4px 24px rgba(0,45,95,0.08);
+    --shadow-card: 0 8px 32px rgba(0,45,95,0.12);
+    --shadow-elevated: 0 16px 48px rgba(0,45,95,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cb-cream);
+    color: var(--cb-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--gradient-premium);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(184,134,11,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(13,148,136,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(184,134,11,0.15);
+    border: 1px solid rgba(184,134,11,0.3);
+    color: var(--cb-light-gold);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logos {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logos .cb-logo-img {
+    /* styled inline */
+  }
+
+  .hero-logos .logo-divider {
+    width: 2px;
+    height: 40px;
+    background: var(--cb-gold);
+    opacity: 0.5;
+  }
+
+  .hero-logos .logo-ai {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    color: var(--ai-teal);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ===== PREPARED-FOR SECTION ===== */
+  .prepared-for {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .prepared-for-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cb-light-gold);
+    white-space: nowrap;
+  }
+  .prepared-for-people {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .person-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .person-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--cb-gold);
+    object-fit: cover;
+  }
+  .person-card .person-name {
+    font-weight: 600;
+    color: var(--cb-white);
+    font-size: 0.95rem;
+  }
+  .person-card .person-role {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--cb-white);
+    font-weight: 700;
+    max-width: 800px;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-gold);
+    color: var(--cb-white);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(184,134,11,0.3);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,134,11,0.4);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: rgba(13,148,136,0.1);
+    color: var(--ai-teal);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--cb-blue);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: var(--cb-gray);
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== PROBLEM ===== */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .problem-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .problem-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--cb-blue);
+    margin-bottom: 0.8rem;
+  }
+
+  .problem-text {
+    color: var(--cb-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .problem-source {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ===== MIRIAM ===== */
+  .miriam-section {
+    background: var(--gradient-premium);
+    padding: 5rem 2rem;
+  }
+
+  .miriam-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .miriam-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .miriam-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--cb-white);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .miriam-role {
+    color: var(--cb-light-gold);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+
+  .miriam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flow-number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: var(--gradient-gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .flow-content h4 {
+    color: var(--cb-white);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .flow-content p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+
+  .miriam-capabilities {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .cap-title {
+    color: var(--cb-light-gold);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .cap-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .cap-item:last-child { border-bottom: none; }
+
+  .cap-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: rgba(13,148,136,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .cap-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+  }
+
+  /* ===== DEMO ===== */
+  .demo-banner {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--ai-teal) 0%, #0F766E 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .demo-banner h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .demo-banner p {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    color: var(--ai-teal);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .demo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  /* ===== ROI ===== */
+  .roi-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .roi-column h4 {
+    color: var(--cb-blue);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--cb-light-gray);
+  }
+
+  .roi-line {
+    padding: 0.4rem 0;
+    color: var(--cb-gray);
+    font-size: 0.95rem;
+  }
+
+  .roi-line.highlight {
+    font-weight: 600;
+    color: var(--cb-blue);
+  }
+
+  .roi-divider {
+    width: 2px;
+    background: var(--cb-light-gray);
+    min-height: 200px;
+    align-self: stretch;
+  }
+
+  .roi-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--ai-teal);
+    font-weight: 700;
+    margin: 0.5rem 0;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 950px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pricing-card.featured {
+    border: 2px solid var(--cb-gold);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-gold);
+    color: white;
+    padding: 0.3rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .pricing-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cb-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cb-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .pricing-price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--cb-gray);
+  }
+
+  .pricing-setup {
+    color: var(--cb-gray);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--cb-light-gray);
+  }
+
+  .pricing-features {
+    list-style: none;
+  }
+
+  .pricing-features li {
+    padding: 0.5rem 0;
+    color: var(--cb-gray);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--ai-teal);
+    font-weight: 700;
+  }
+
+  .pricing-note {
+    color: #94a3b8;
+    font-size: 0.75rem;
+    margin-top: 1rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ===== COST BREAKDOWN ===== */
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .cost-table th {
+    background: var(--cb-blue);
+    color: white;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .cost-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--cb-light-gray);
+    color: var(--cb-gray);
+  }
+
+  .cost-table tr:hover td {
+    background: rgba(13,148,136,0.04);
+  }
+
+  .cost-table .total-row td {
+    font-weight: 700;
+    color: var(--cb-blue);
+    border-top: 2px solid var(--cb-blue);
+  }
+
+  /* ===== TECH ===== */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tech-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--ai-teal);
+  }
+
+  .tech-card h4 {
+    color: var(--cb-blue);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .tech-card p {
+    color: var(--cb-gray);
+    font-size: 0.85rem;
+  }
+
+  .tech-badge {
+    display: inline-block;
+    background: rgba(13,148,136,0.1);
+    color: var(--ai-teal);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    max-width: 700px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 40px 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .timeline-week {
+    text-align: right;
+    color: var(--cb-gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding-top: 0.2rem;
+  }
+
+  .timeline-dot-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--ai-teal);
+    border-radius: 50%;
+    border: 3px solid var(--cb-cream);
+    box-shadow: 0 0 0 2px var(--ai-teal);
+    z-index: 1;
+  }
+
+  .timeline-line {
+    width: 2px;
+    flex: 1;
+    background: var(--cb-light-gray);
+  }
+
+  .timeline-content {
+    padding-bottom: 2rem;
+  }
+
+  .timeline-content h4 {
+    color: var(--cb-blue);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-content p {
+    color: var(--cb-gray);
+    font-size: 0.85rem;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    background: var(--gradient-premium);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cb-white);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-section p {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    display: inline-block;
+  }
+
+  .contact-name {
+    color: var(--cb-white);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-role {
+    color: var(--cb-light-gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--cb-gray);
+    font-size: 0.8rem;
+    background: var(--cb-cream);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    .miriam-grid { grid-template-columns: 1fr; }
+    .roi-grid { grid-template-columns: 1fr; }
+    .roi-divider { width: 100%; height: 2px; min-height: auto; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .demo-banner { padding: 2rem 1.5rem; border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Proposta Confidencial · Março 2026</div>
+  <div class="hero-logos">
+    <div class="cb-logo-img" style="display:flex; align-items:center; gap:0.6rem;">
+      <div style="width:40px; height:40px; background:#fff; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+        <span style="font-family:Georgia,serif; font-weight:700; font-size:18px; color:#002D5F; letter-spacing:-1px;">CB</span>
+      </div>
+      <div style="line-height:1.15;">
+        <div style="font-family:Georgia,serif; font-size:14px; font-weight:700; color:white; letter-spacing:3px;">COLDWELL BANKER</div>
+        <div style="font-size:10px; font-weight:600; color:rgba(255,255,255,0.6); letter-spacing:4px;">SOUTHBAY</div>
+      </div>
+    </div>
+    <div class="logo-divider"></div>
+    <span class="logo-ai">AiParaTi</span>
+  </div>
+  <h1>A lead que responde primeiro, fecha primeiro</h1>
+  <p>Uma assistente virtual de voz que contacta os seus leads em menos de 5 minutos, pré-qualifica e agenda visitas — 24 horas por dia.</p>
+  <a href="#demo" class="hero-cta">▶ Experimentar a MarIA ao Vivo</a>
+
+  <div class="prepared-for">
+    <span class="prepared-for-label">Preparada para</span>
+    <div class="prepared-for-people">
+      <div class="person-card">
+        <img src="data:image/png;base64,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" alt="Sacha Fischietti">
+        <div>
+          <div class="person-name">Sacha Fischietti</div>
+          <div class="person-role">Broker · CB SouthBay</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAyhElEQVR42u29eZReV3UvuPc+59zpG6rqq5KqSqXZk4wnHBvjCWPA4IQ8SJNmSCAJeb3WS17Wy9SElU6aDPDghU5eLxKyuoH0g4TwAn6BAAEzBAhgbLA8yaMkS7JkyZpKNVd94733nLN3/3HuJ5Os9f54bdkq2nxLS0tWWVXft+++v/3bv/3b56KIwI9fz/9L/0i8yx/OBkT8caCflxAzs1LqX/0NEf1oRRzXM3Sw96QUAOR5sbKyIsz1eq05MvLDET+b5uH140D/D4aYmYgAYGFx8e8/8+l//MLntSIRboyMbt+24/obbnjFLbdMTm/61+nPDOs13Osu0CIiIkTEzH/7N5/4xF99rL22Oj21cZDnqyvtPM/LomQvWbOx69JL3/q2t23assUolWXppi1bJyenwndYh7FeX4E+G6NHHnn4I3/+Z488cJ9HbUxUFGVZliLILIIgLM66dqdDKFkW9wdFkibbd+x821t/7ld/49ejKF6HsV5HgQ7RGeT5x/6vD//VRz7aby+jMonRBatYq4kUJzIz385z5wsvfcuOwTOncWTZD0pfloUG/ve/+qt/9IH/FCfpeuMn6yXQzIyIeT547+//zsc//tcF03ijNjlaX+2X124ff+l0Y0crmRqNF7tute9We8X+2bW9871ji91BWUZGN+s1a223P5Cy/L3/7d2/+8fvZ2ZChHUT63UR6LN3+h/93m9/7tN/t1aICNxw5SXtldVXbk5vubBVr0egVJZqhdgbuH7Oy6vFsZX8gZMrj812V3p9a10WmzTWc0vtTNMH/8///I5/+++89z/MC1/sgQ5voN1u/9n7/vBbX/kiI51eXLv0kgs3N6JbJ/Gl20Z0FidJqrUiAQDp9YtB4UrLnXbZLty++d5dhxeOLrRz55pZXFrf6/c31NP//NG/+uk3vukse/lxwwIA4L3/4/f83oPf+/b2bdsOPnVkYLmzMPeTV2y/7pJpjypL4ziKgch7LwhxGvV7RX+Qa0TTo6s2grOuNxgcWci7A6wlESptbfmh979349Sml1338nUS6/McaGstEd33g7uf3HPfxESrkcWFY6PN7ZdO3rhrCkxUT1OKjDYpAKBzqDQpraI+4YpRZRQppeDCftreOr7cza2KJjeMl3aumw/67bXdd39ny9atU1PT64GEnOdAG2MA4O7vfOvYidM7ts70bVoyXr5906tfMmmSNK43iBSoCFRE2mDkQYiUAoasbpXOTWKFcOPAbu+n2zeMHphvtzv9LDbO2lPzS74sZk8en5jYsB6QWp9HaGbv7rvvvgN7H7nrO98pyxIRZucWs6x23dbm1lai4oSijMgAIZAhkwg6KK0wK5NI7L2gwtRJv1YrNzbLpgFN2MvzPB/UsmRlrf33/+2zV/7ENd47rfWLNNABNz/1yb/+zd/4rfFmPYl0Gkf93PX6+Uhirp+JdBwhaWEBEhFBccwF6QhiA7YEFiANwsJstIqSKInMRGqaiRETsXcgHCXJk08d/uQn/vrq666P4+S8o8f5qRJV+7fngcSo6enpLIkmp6emxkeddZeOmQunRtHEjMDOivcIBKiRDJoUdAxkQGkymnTsHRR5kSSmXktb9SQlSUw8Wq8hovOcpNldd9295/774V8KrS+iQIfX9q1bLts5k+cDD7RpcurEqbnT84vXbm406mmaKZPGpj5G9XFsTGBjQuKGJGOQjELcwKRBaSMZmai1JpJ6EwHTSG9sNhRIXpaxMYioiIjU/NLy7nt3A4C8SDFaBBC3zUz1+oNTC50LZib37jv49NzChnqyebxx7PRKPtvbcsHI+EwzHZlQ9REg7ftdiFIgwloLAbi/lq8srLbLxVW/ODdYXu0mSZzE0ZluoREircJ9o6PokT0PifdEFH7oiyjQAaD3Pfrwf/nLD6/1ijQyRZEvrK0BUTOLjy321Ujrol0Xn+ipMwfmk2h5bKQxPjUa12pSEmqQvNte6585Ob84tyDMpbAeaeVd9+DRk9qYOFLdvER23nsBiKL40ccen1+Yn5yarpryF0+gA1w+vPueucWVmQ3j80srS6trJXOstQJMG7U3vuaKeqo9mJW13vLiWr7UHZgiohbGTd/v+UHXrrb96pmpFFutepZqKfJrZraWtnj07nnPZL1D7zVRbp3WamV56UN/+sE//fO/PHsnvVgCTUQiHBns9PMkLQjBKK28y61Xii7Y2DzwwGOPHZ/rqvquHVtesm08jQnLnuvpuDYiRdFbmO0srDYNzHXd/ffPPnNqvrO6fNHkaK05unGkcXixrZAcgFaKnHfO1ev1//rJT77ylptf/6a3isj5Smn13ve+94XXj1aWFpIse/LAU4cOHjaKBNB57pX20i0bbr9q50e/c/D+Tvz0wso/3fe4iWszjRo71gaSkZHBysLT+49E9WYu0X2n8s/c9dDRM0tPu/h7h+c2psmGkdqhMyuDwiJiPYkRsbQeUBVFsTB/5rbbb6/VG+eL573QGY2IIlJvjPhBb/vWqcMHGijQWW1HxkwlatvkxMbNm95wQ1FkUweOHz1A/e27Lut4OzI5Amil324vLq317MzFrVPHu1ddc92Djz1GPt15wUtWTh97+SUzS53BaBIvd3tGq6zZLB17b+uJcdrMnZ7d++gjr3rd9IurGEZxvNIrnnz0ofHx0RMnziTGgIKZRm1DIzFG33DtxXMnTk1eMPHqa39ug/GtiRZ75623g7Y4yx66g/KCa3atrHR/8Y2vWzx2VNnexusvHMmMJhzJYiJqRXo6w2NznR2bpze2Ro6fPDM1kj62d++rXvf68wXT5yHQQXm48ZZXfeSOL331K3f+2fs/kEWmGesNKSJ4zjsqTaanxzaRULNlRjZIb6l3ZpkQ0DIyp4kp22uYL05PNFuU9uNGLs1I67X51TK3kdEK8OJW/NKZxsOnVpZW1ryXXTu3jjSyq67+iQq7XmwNy44dF97w8uuuvWrX2HhrYbVzzVWXXLJlKi8G2g8MOqN1TM5wl6TUBIQekcCWtrSZwYitsj2NrjHSGK8ldUIj0O72+9baXv/1t1yz7dKLa7EmhNPziydPL1Bz4lWvug0A6DwJTOct0MpEnc6qlP0iL8rOmnM2NXTJdMs60QDGZCapq7gO7IG9LUoQYsY4zQZ53m53oiRRSSOpNaP6aJxkviiKge15Wh0U4uxFl15e37jJlWU9q02NNWcXl44fP3X69Knz2Iufn85QRLRSrrROlAjs3LnlipdesdRpR4asFcSYTKQa45A2kPPe4qII1zZsVGmWleVIM11YG0B9gx6d4vYC4DI7L6AKJ/MDt9rpX7xlw6fv/Oenl7oO9emltbFaam257YKd/d6awMyLqwUP3GNkbLzb6/3W77+n11l7+tjTfv8DrZFkdr7LDOgZ2XNvRcApUgPLxeLazJbmwWdWVBTFeb588pnpWIlWROgBGKlj5XQnt8Xg0ksvPrLUPT63ZL0DkIV2Z8tE65W33LBhchrPn+hx3oTa4OB6ze0/jYDf/vqXPv3/fDxCffM1LxlvtfqDfl1jvrLgbRE1a1Fm4jjmfufJe+89fXrpgu2T0KpnGfZPHdFxAt6LLfNBvjDwZ3qDna1sskbfO7QQERaEo/VUAWyb2XjpRRfWak04fx6E86mIiwgAttdWHnjg/pnNmwzRr3zoM7/7tttfvWuq2+2InY8nphwSuHxiWwsoHrtw16Wm7C/PowgXPU5r+dJpO8hXl3sn5nqoyYMs9N1d+092BnaikQxK55zfOtka37Q5G5tUROdRlT6frAMRmbk52nrFrbc9c/z4hTs2veSyS584eiKOqd1pQ5LoWs3nK75o+06HIKqNTwBEWpBtUfbWirW5QZmvLc/Nzi/PbG5MTjZy6w7Nrz58ajXS2C3slo1jYyMNQ+raa67ZNLPlRSmT/pDuASA7L7zwwx/52P49P5hfebRQkSeX1hNTG104fmrx6JkxkyaidNqXbNYvL3nXy7E81e107eCmm3alrfEWdGY2Tzz+4Nxav9REF26aEIB2d9Bq1lggTmu3v+F/arXGz++Q5TzP4RFRBCanZ7ZeeAnGtfbyyvHZpXYhpLUAj0yM+Nx3n1rB0wWtFHx6BUtll2T+QOfJxxenpja2Nm+1rOojzeXFzvGl/lq3b7Rq1mqxImMUOHf8xOmLr7z60stfGpxQL96MDrFWSm/fefGRgwdmVzrTm7ctD2Bzamzer42M7PiJqWK+TFbITGyJWuM0e8qvLGRT5rrLZy7a2Vo+Odtt9+u17MRC7/ha0en2tFKzS8vM4my5YXL6LW9/x823/xtmT3SeB+HryBL2yEP3g/jZUydO7v766y/bMBgMsixBsphEOm1iCcDI3nqy5aDte30DtLza6Re+menvH+l9ed/c3Q89wSJaK0Icb9a+9+1vLK6uNie3bN+287z7OtaFXSrQ6quvfXl35cyn/u8PfefRp1YteUbrQFhr0AZVXMuSZjNtjaZZWotjrVUvz1c71hCeXswfOdmbX1wiAK1UEkX5YPALP/+Wk3OLD+17auvW7evhM66bHRYRAVxb69Vr9dXC/8O9T77jxl2DoiAGBuvzArJRilPur3pX+jLvd4vVtb5z7Cw/dLy79/ipFJwxGgE1whUXbntsz0Nd5//wfX+qiNaDYXbd+aMfeeD7pbVf+OwdV9aKK7duTLBoJBg3W3pkAwJK0ck7i4PVpdm5tbnlwUii5trlx+89VpN808TI3z98rBbHG0ZqF81MNSdaH/zIJ1vjG0QYkX6c0f8CQADg6utuBoBrX37TY9/58uLD36ll2kQqEgBbAAgAoys77cH+Y6tGSZHjNx49tTUtr90ycaLDRplbrr50YXEpB/zD//19rfENLEz4Yzfpfyevmb3S0Y5Ldu178rv9XvtUz7eXV7M0MVFUFPn8mbnDJxbyolSxefDphV1bsxsv3ry00O6KrkVqemrjG978lpte94aZzdtEZJ1EeT0GGhGJSEQoqkWRTnQMeXdQdtc6y2VhB/0CUKbGU3bR7Knla66cuvWmC4/uPzI1ER+a712xbfqqW1731l/+d/BDe10/DvR/P9aAgBjXRgAYAeqjo0mknS1d0UdhZj/oF7213vTLL77wqp1Lx57esLG2vNCPSaZS/PXf/J3PfO7Ln//856IoWlcrQwTr9UUmNiZCdoSijEmyLGs0k1otq2Wt8caFV110yfVXF4O8PlqL0xiRM80bdVnT+LWvfeVd7/odCsb1dVPq1+WKMiIzR2ktqzd6vQWBiAgUaVEIaIjAxEk0MuqdjZKEoSACAZlq6vl22Sl8mjU++tGPzMxsfs97ft97v06WmddjoMOSzzMnTs3NL0ymkQACkYoMQEQKyGjSRkCDQtQGiVBRpLE1aj73jcVO4RMjtVrzD/7wj9M0fde7fnud4DWtzyg//sTed7/rtwlFK1SEpA1FEcUJxSkqBUoBETADAmojgJsmsr97ZPmR4516YgSAmRuN2rvf/bu//M7/pd/vE5Fz7seB/tdRfuzxJ372Z//nn7nt5g2tMes9ikcEVBoRAAREEETKAYgHJM/QTPTDJwefuOd0lhkg0toIs7OuXq/97af+5m1v/flnjj2jtXbnFbLXUaCd90qpJ/buff3r33DL9ddcd9H0/PFDyhhSgGLBlwBe2AKwMIsIIIkgIEGUfvCfTpfWazVcuUdkZmdtrd78ylfvvP76m/7pq1/XSgGi9/7FG2gRcc5ppfbt2//mN79tslV/92/8yuL+e2LFdjBQhMLC3gk7CcvgAKC0AJSWm5F86gcL9+ydr6daBBUpPFv8UMqizGqNxaXFN/zMz7zvj9/nrQv2nReekNB5D7H3HhG11o89/sQvvfPfzs+d+b3f+U3terp7Mo4UuxK8B2QB5rJkZ8PqijhrB7kp2ocW8cN3HonQMQARkgpZjUoRAgKIt9ZEkYmT9/7H9954482f++w/sGelFL6w2X3eAs3MIcRKqdOnZ9/znj9+05t+9umnj/7Sz73p2utetnbyYBqxSRKlNSGIc74sfdkX71iEPbvC2dUFjlsfu6d37PipKDJERKSIkBCJVGQMEYEAILD3wNJojj6456G3vu0tN970ijs+c8fZBeYXJtx0vhKZiJRSS8vLf/LBP33ta2//iz//kLduYnz0ja+/rd8fwMrJiFAcG2NQa/De9zpclADEXspBMVicxbi5T6742re+HykI0MzM7DmkcxRFLIyEKAASsMc16o1mc+yBBx54+zvefuONN93xmTsAQCn1AiAJnZcoI+L99z/48U/8zStf+eo/+cAH5ufnNmzc0M/zK3ZdMNaoE6AGz8zAbJQSFm8dFxZUJKhsr1Muzfb6g/jKt3z2a3ctL80bY7TWIuC8d+w8MyEiknM+bDUjhZ0K9N577+uNRrM59uBDe97+jrff+spbv/ud774ASPJCBzrAxe7d97361a/5tX//ayuLixs3Tmqt80EOwm9+w08pY0ZHx6Ax6S0nUUSkxLPLC2YGRNfturXVfp43rvuFg6fb3/rGN9Mk0cbEcayNBgBgISJjjAinSbp5ZsYYAyBECgNmi1ThrjdGRlp33/OD2157+2//1v+6ttYOqf3/h0CH874OHz7yi7/4y4QwuXFDLcvW2mtFka91Oi/7iSuvuOJyRBUZk05sUdokWQYiUhTiPJGSsuSiX3ivrnrryObLP/XpO5ZX2yBQz2pIKjJREkdaKaNNFMWNRnN606a03mBmpbRSBPIvTrjy3lvnGo1GrV778F/+xc03veLeH9z7/MEIvZCIAQD9weBXfu0/nDjxTJplRLS0ulKWpTBMjI+98+ffjKTSJPWujEemKWsCMjvLnolQAMX7siz44tdPXvSyh/Y8+K27vl+rJXmRW1uydwCildYmyrIsyVKltdZqaX5eROI4BgAkFKxkWCTCIXlnzyMjrf1P7n/Na177sY/+VaiQ5zzW9EKmMxG9730fuG/37rGxlogM8pyZjTGC+NpX3nj5pZfY0iqlhJ0Z3chJy3fX2DsiIIUIrrQWr3jz2IUvc3n3v/zdZwe9fq1eb46OemYi1FqbJE6zjJRSRNroQV4M8rzZHBHhgBsIgAhEpJVSQwIIANbaLKtpY/7Dr//mf/qT/yPk/bmNNb1g0KyUuvOrX//4Jz4xOtK0ZSks3nlh0dqkaXzjddcwYGQ0e18M+hinvrG5LAZIhERAaMtCLn1jbebyeqS+/f0H7ntgTxQZ57wipbQBIM/iPZPWSinv2Vq3vLycZqmOIiIFgEgYxwmREhETRUprIkVEIe7GmHqjPjU1+b73vv8XfuGd/X7/3OY1vTCgQUQLC4t/8Ad/FBltS+uZBcELkyIW2TDeuuTii711xigR7ufF7L6H/LGHlDbeOue9HfRg203NHS9TXMwvrXzyM58DZhYRZiSlTKSTRJlYG6OJoigCgHa7LcxpVmPnEAERa/X66NhYkmYAoJTW2iitkJCUiuI4zdLIRHEcb9u+9Quf/8I/fvEfgzXwRyzQiPhH//H9x44d09rYsjRGgwghGhMBwFt+5qfGWi1CIAEdJ2unTvW+8eEx03ZOmL24Mock3nkTcpGk2Z3f/O4T+/bHkSFCZvHsRDicShFpbSJDihig3+vV6vXAoQEgTpIkToyJkjQ1UQwIJjJESikVRSZJkjiOTWRIKREen5j45rfvgnPq8aUXADSI6PNf/NIdn76jNTZqy/Jsc6G19iIvuWTnba+6pSzLOAyflOHFY1PjscOUxSNgMejri19taqPgyxOnz/y3L3w5jowAaKUFAARB0DqPhCaOAJCZV5eX0yyN41i8d85rbbIsM0YTodEqSdMoSkhr732a1Wq1WpImWhsEFGattYA88djj/cEgTC9/BAItIkqpoig+9KG/iIxGBGutUsozh9sZRG679eaRkRaIaK200QKk8yWTGsdCWgsPZGJntuM6X/SjKP7cl7526tRppbWIhMPWWFiEQTgyxmiDCAuLS+x9vd5gEc8+iqIkTbXSSmlAIEUmiuIkdqXVSmulFClCYmYWqZRrkWeOP3PkyJFzCNP0fDMNALjnB/ceOHiw0WwKszADAgggEiK1WiM333B9aW1SiRWEABpLUEHwx8JL8pKfjKI4TaJDR4596evfik3EzEiESCzALAKglUqTWCtqd7rdtdVGs4mIwkyAWZYhIntPmgK7M1qz94gw0hrTIdRDfs3Mg/6AENvtzr79+39kAh1WJ7/y1a+z90Yb6zwiiICAaK09y+tuvXl6emowGETGAIggAiBxAaSBVNlvq20vr0/vYptrE336819eWloKwhEIiIRyyGH1KI7jQV4szs/V6vUojkUAiYzW2hj2TIgICCKIiES2LOI4BhGlCAm9CAs753q9XsgCZr9//5Nw7nZe6PnFDaJer3ff7t2NRl2ErbUAKCAIiKSmNo7/m598Xa+Xp7FBQhYhUiACPBCtnc1dY1P9steLy2u12n17Hv3md76XxrGwQwQGYAH2LCJEGCexAC4uLCBgVm9ABUuCihCB2TOCCLAIAXpbAkAcR0RESMzinCuKcjAYoEioz3EUHT70FACoczRspOcbN/bu3XdmdjZJEuccswdCBDCREeZX3PCyyamp3qCfpqnzznkGpMHaPNmuF5WXbs8yL8weTOLMWvuJT3+2yHNAYIwLK7boM1sBBACjdRTHnU6n1+3Wm02t9VD3F600khJhhPCTgYVBJEkzASJEQRQRARBmBEhqtaAuZVl66PDhbq93rjqX530Kfu999w3yPI4T7z0CKFLeOyTVrGWvvPmG/iDXirx3zF6R9qi6Jw8lvt8bAF78U1eNTk1N70yS6HNf/uZDex5N4sgxbLnsnY1mo9eZP3X4B8XSXmPiOI6ZYXVlJU7iNMsQUUBAQGujtAYAYdFEXqpXFEWolHeuascBWUAATRwTkXcOANI0mTszf/TYM1dc9pJzYsR5HjOaiARg9+77tFJEGI6EAQCttXX+pVddNrN5pt/vxUYLs3guy8HK4tLK3ruBC7/hysmX/vQFl1yfNSZmz8x+6u+/oBDZl2imrrz8JW97/VUzF7ycWYF4o5XSqtNpl2XZbI4YbUQEBAAxijQigIBnj4pAGEAUERIJMyIopZxz/UE/9IEmipglRF8plefF7KnT56oe0vOHG4h44sSJAwcOZllGiOH+RQQk1ajXbrv1FUVZaq0UUVHmvUFv4PjAV/9rSy2Uja0br397pCDPe7Ghz935jSNHjmptmH3SumJxkJSQzJ48Plg7pHSslWKWbruTVZ1INZzF4cUGRE2klBYWo7U2eiiHUlGWvV7fWosIcRTpIEsThXnYIB88dTgwPFi/0BGy4N7d9y0vLY+MjnpnbWkBUClVWPeqa6/avm2Lta452gRgYW/iZO9XPrsZjjdntsilb8saI+zLyMRPHTn2hS9/LTaG2QNFbu2xA/etHj+0o7t2WmQQmUxp3V5bA5C03iClEEDCBhIgC5AgACORVPZJJYDOlQhonbPWaqOVShShMcZa59gH5YkFEODBPXsAYKj0rctAh5Tafe9uJEQAZwMKK0SqpdlN11/HAkYjAEcmSUfHdv/z18/svffqN94wl1xw4dQFyJYZUPHffu4fz8zN1dKU2YNA2T1edo+unPxuaRlQRUZZW/b7/SRNwxjFsxBgJdOFKw4oQymcRQJ7EwRAiOMosD2F6L337JFIITnvREQbffyZZ86Vy4mep3QmorIsnzx4SJNiZucsACBRYd1VV+y67LJdaZKMjoy0RlvNxsjK8tLxuTNX/9K79qw2znQ7sUYgncTmsf2Hvvnde7I45uHdq02iTV3HddKx1hqQ1lbXojg2UaSVqqKLwIFfh/fCrABBgJACChCiIqVJGa2JiEBYhEWC/BKoMwJqpebn5rvd7jmBaf08BRoRZ+fm5ubmtNbOOeusVhqJYq1vf+2t9Vrde5+mWZxkzVrtwT0PjrRazY0z23fsHB/fIKRtkes4vuOLd/banVqWMrNAEOuFmZlZK4zjtNNeA4AkSZTWipQAEyEIYLUqWpmt8yLP6jUYLqADEbNDQmEINxwIKFKemABFOBySp5VaXVtbW2s3m831m9EAcPrU6W6noxR575TS2uiiKK+/9qXXXn2Vdc5oTaTKouj1+ydOHd+2bcdEszG95WJWmS0GsYkeeGzv3d/fncaGObAvgJCuAAIQxZEti3wwSNJMKU2IAiKCgXEopbQKHTehYGktEgEii3jm0lrnWUSq7pIFQi9DhAgCErLaaN1eax8/eeJsT7BO6d3Bp54a9PukVHjmByIlafJTr31VltRMGDQReeBOt4vCW2e2zGy5IM/7zhbeAwPf8cUvF3mOSgmEmITRKouIQkKBfq+f1urGaEQMyRp+U4qIVDUgBGHxWikW8d47z9Y6ECFCRAqzWoGgTEk4bomwqpzKmMGgf/Tpo+ekEX8eA713335ECkmkCEvrrrzskisu2wXCRKS1QiStzfzi3OTGDbsuu3pQFGVZes9pHD302L7d9z2QJjH7qoABAnPgEqIUDfoDZXQcR4SEQYFC/OHjOAiBCHmouHjnvfcEkCRxksRaURBdAsIAYrVnAIDBiDOUmQ4dPFTdR+sw0KFMz83OKkUgIp5JKSC69ebr0zTRxhChUpoUiWfvile84rWMKh/0hauk/Yc7v1YMBtXbO+sTAPHea6XKsrTOxnEcKLMwg8CwTSERCaMAEAgqnWcGEKOViTQAeueZ2bNnAS8slfiFgCAAVREFVERaqzOzZ87JBICep0pYFMXiwoLSKvAkBBwbbe66+CIGIK3Cabha6aePHa5l6YbJTcuLc945AEmS+PGDT+2+/6F6VhOQ6g4HEABhAUQByAeDKEmCHi3V4i0P8ZtFwmGRlbAngIpUYJbOsfUBniVoTBxQgyVcUubwc1iEAVGb6OixY2dTZz1CR57n3V6XkABBm8g6v3nT9IYNLXaevddasXBZ2iSixujE/Nxsv98Pc34k+sKdX+93OhBu7mFKM0uQPbvtjjJGhY0JIiJUhIoIESj8QYI1jDlEkSVUs/Af7LlKdwFCIEQajsaDl6yCeyIRiSJz4tSpXq/33Bne8xVoW1pnXUBNhei83zwzHUVx+PyKCBG9Kyc3bh4daRFprQ0AxlF0+Ojx7997f5am7BmCoAoCWHHzXr9HCuM4UYRIqqIZIgIQvANhdOC9G1YwQQRBFEDPwswQIF8EAYa0Q6rDcMIwgipyg4hRFC3MzZ06eXI9Bjq8ocWlpW63h6iwclTg1MYJQHDOO+cFgb0nxCzLkjhBAqM1i9eR+cZdd6+uLANVhY2FnWcRNMZ455y1aVYL+MDsK72YiEWcZ2H2zkFgdSBBRRr2h4IAYVc55D6GdEYKlY69Pws2CIACCGCM6ff7Z+bm1mOgQ91otUbTNLG2VIqCFpzWMmZx3pe2tKVzzhtjslqjcheKKKLF5ZV//u49SRxVjE7Aee8rdZ8G/X6SZMFnNCQIqFTwizJ7L9Wz4wABOOwFVO0hhALIPlzoisrwWWQP8C7CzChQEWoRReScP37smecuLT1f0BGnGZAK9FkEACGOotK5AJSefWnLOIoRKRilvUiapg8+8sSJEyeMiao8DN0wodGq1+1qY8JYdojbCGdJggCCsD/bTId/G8qaIBKiICkKBiVSSmlEPeR0KMKh5qIiUkQAHBokRGZ/4tSp6u2sR+Gf2TsfirVjBgFdDY28V16gSOM0TKnFh7LvPcs/f+8e8RwgM4xwQ3DKomTmrFarYlq1zVCVOakSTkQq5QKlqncCwSUNQyCuDNOVJlfN4wlRRMKXHAuGETsAIRJRIB7PkeE9DxgNAACra2uDQZ8U8VCy6fT7hEAIpfXe8WDQH+R9QCzLUkSM0UdPnHz40cfiOA5qhmcPIoSEAvlgkGZZ6IMr0AfBIbkOcAFhkcKDVHKIVOxOqts+9NoCoBCpYhZYlURABFRECIBQ3RNBAdRaP3NqFoaTsPUEHSIAMLe42On1oyiC8OnYd7pdBiSlnHek9JOH9s8vzCJgUZbW+ziKHnli3/LyqolMCE7YvFJK9bq9JEvC2kRQNavmRIZlrpLezqIyBrtYiBYhKqUEkEhV+3OhIURklmqOOOQehEgQLkPVkBqjl+fnS+vwuZlpnq+Mds4DiCLlQ9/MsP/JQ0VRKqWtc3lRXLB169jIaFGWAYiL0u1+YE81HMGwiYJaq6IoAMRECbMbej8l7KmEbrDqoUEQqFJFwwVgEWaE8M2I2Q+FDWEB65xnZmEYilUy7H1Ckg+THqIoXlxcaLfX1l/DIsMGobIhMrOPI33v7gcf37tfaw2A7W5nZmZH1hgVZgGMomhlbe3JA4eMCVodSJDbEYt+P06z4NxAxGAsChOTwNECJwEMPCSIIgIgqBQgBcqmkCSUXM9euOpLiXS1K0dcvU+plj6rPl4AUCnd7/d7veeqSj9frMM7G8bMIdykVFnke5/YXzoXDhWE4KER9uwjYw4eOTY7Px8ZwwFqEJRWvXbbGFOd+IxIigDAV+ucEAqdD/pI9WuIxEFRJQq4AIFVAwa+XFpbOuecFwAEDEhSTc4DQwUZtumBE7Fzz3Xl4vliHd469l4qUoDeexFujjQ63a73PtKGtErjtDcYePZKqcee2OtLq7IMvA/TI1uU3tq0Xg+NiQwRGYawigAsUJQlicRxImelJ2BABGEMJ0aJEJIHRwhCRIRB5bDiLXs15MyoSERQABCHp6ZLIOBxliRJ8hyJx/MV6OPHTwj7oDogkrBz3s9smtZEZVHoyHjnSWnnHAr0i+LRx/eF4XToklmk025ntSwEBRgEZTh4Dcq8CIBndta6soyiWBFaYQAQ9qGeMfBZjzOLOO9BAFCFURYKVhkrgoHtCXDoCTF8SZz33rssTdM0XXcYHd7l9+76rlKamQGQELy1CNJqjTbqNSQaaTQGZZEXeVEUWutjx04cPHQ4TmLP7D0jqTLPQVjHiVRc2HtmH/iLQODj1jrvXKDA3jsBJKSzPV6FscOoKcRg7gp6k7BHEUUYPCcA4P0QgIfqiQgws3Wu0WxmWbYe1TtErNVqIuKZg9Q5KMqtW7ds2by51+9rUmVRIFskstbGUXT4yNF2u61ICTOAeO+67bUorXkfVOMwmw2DKB9WM533zntnrYgYYwKeDreuKEQaJCjRgMPz2Gi4lBWse54FABSSVooUVYQOkKvuRhDAWjc63kri5/qs8XMc6ACvc3Pz3//+vWmSeOfDOK4sy127LsmyrN3u1Ov1U6eP9fpd75xzjoge2/ek916YQURp3Wm3gw5dlkWYjIQ0Y++qfp09e1eWpbW2UvG9D7Qu1ElBDBgEAt57QAwscygtISERnT2WAnjY9/jqtgEgkuHfjo2OrjtRKbybv/nk3z799NNxHFeNGwsCXnTRBXmRi4D3fmpyujm2MS8KRFxrdx7fu48Ii7IUxHKQD7qdNKs767z3zD6M8sIt7z0Hmck5xz4IRJ6rEWsglMzeVwTEs4AwM4AIAkKolzAcJAAChn8Y7pnQcEs1u6gERO/dzu3bK/ayTgId/P3W2m9881txErsgIQF777XWF1ywQytljC7LcuPGmdHGyKDfT9NkfmHx5OnZJI5DlV9aXkiyGgt79kNsZnYc/uC999ZaW3LAVCRAGPbaMBypVDSNQbxnzwwCgOQFrHdBdCUgBPDMQZgGBBqSimFXD6R1YDibNm2C5yzfnXuMnp2dPX36tNEmfAxCstaNjo1sGG8ZpWpZ5rxHBGfLQT6Io/iJ/QdWVla10lrr1ZUlAEjrzQpJAlNkdtVJHeKdZWbx4sPyAFRPrxFmGMKxVPOsSneqGg9hYU+IihBQvPhgrMZqCovVOACqnU9EIVJaKaXVRKu1vnwd4dOdmV9YWl4GEaVUKGJ5kW/ftqU1NlZxKeRGVicQ5ywSPrHvADAjQd7v97udsfGN3jutNCI658IwMMh7VasZOhKR4bRPwgK3rTRYIQjNR8Wjq/9vKHEEYzqFGAOGbQ+uUhuHHLJCD61NZKIQ6PWk3okAwKFDh8IkKVQaZvaeb7/t1maz3un1nHf1Wp2Fu72e0SbPi4NPHTFRJAxLi/PNsfGgNSAiKRXAIgTVWe+srTRqCVJpZREfBhyYq536oLPKWfVFQBEBoiAqQoUoPszUfPDd0JCVBgzn4fQAiaI4bo2PP/fY6HPL6gDg3nt3e+ctWu0cAHrvkjjasX2rUSovivGx0TRJC+cHeZ4kycnTZ06dPp2lydLCnImTJM2cdwjAQZFQOrTBMmyt2QOiAAIKCfgwe2IJ7LsizziUswO/EJFAkWMkAXGeEbBCIhYAIUQUCMa8anALIBiWGH2tXhsfX2cZTUTWuSf27VekvPPCLOyd90gYRxEKpGmCqIZLOyrLsqePPdPudF1Z5EXeHG05Z0NgJVBgxDB9EhYkCrpEMIgxe2Ffla+z4272YR2Iq+8ynBkKSzWWRQEQFFUdVkNhNBFazXCLhO8VaqJzbmxsbOPGjeso0KHTPXLk6aNHjsRJxMyuLIXZlmUcRUmaCuLYyGhk9KAY5HkebEoHDh5m59baa41mxVWDvBm4V5CJg/CGEKgvDttmPjvOQkRh8c4FKPZcEbazk1ZSFOjg2eLomasvEQVrugAwcGU1QByqrxjmZ+uoGAa43Lt379paW5Hi6owpcN41G7UsS51zkTaNesPoqJ8PAKEsy6PHjtsiV0RZvV4dlFHFJxQoqHxewgCCioYXtZolnu1QKpQItoRAnEVYGEJjTjovC+ccSKXfVuuJw8dmEGLQkghADdMcQJSiXru9urKy7ujdAw/ucdaGzlhYEMSWtjXeyrIsaPze+4nWeJIk1tn+YHD85Im8yOvNUe99aBAqEdv7qsYNNQgfJKFg1lIkAgFhA/WtVmjZD6+SsA8XmlmEvbe2VMYMLQZhiCVKUcUAmfHZcTCenWAYEy0trxw99sw6aliC9rbn4YeTJGERBGQO/bPfumVLZLQiyvPcOivCcRTVsuzkqdmnDj3VHBnRxsCzA9NKD5Khhs/sA0oE0wERhcEVhy3Ds36tSjx2PqAEe/a+yEtblM7ZYNIQqWiyAJJSQR4QAC/ifTDwiX/WXSYCkueDw4efWi8teHgT8wsLJ06cUFqxSJB9AwRMbmiF3b8wyLDWlkWZJcnu+x/qdNu1eoM9Y0WWWYYuodDyEVLwPiNR9QWis0f2VCVuOOOuuCQzsy/K0llrbVkUubcujmMBBAEv7JgFUARZKqm0ataH1LwSTARAxFp/4ODB9ULvwobIwYOHlhaXtFLOlpXH0Hmt1I4d2xRRkP8jY5z3AOK837tvv9ExEZ0tXmdLPww3HAR4mK0+nGwnxAAEoJhxOKVlqGayw2bSM7N3HORptmU5MjoamkwRVuGqMwNUyRvc/6FrD5q0IDALgyil9u0/AM/Z53guefSePQ/3et2RkZGq6RJ2jhvNRljAIkJAUETWOWNMp9158uBT9UaDmRHJexvmuUFhCCSu6kdCKoqEavmso7mSKTAseCMRGiPC3nkcPivAOxfAJy2SsDnAzOIcEgUVihAUkVIaiVEAOMwDBAUFhJ03Wp0+eaosy+d4xPq5wmgEgGeOHw/zNq7KFlrrpqcmN4yPW2tFOIniMGg2xszOLSwtLYeTBZh9URTO2eGSGgJVzytj7xERgmcOMLg1ho6OoQSHGBbrQtNPhKTIaKOUxmo+WUlxWiutFA53ihCRha2zzrvKzTN0OYVr7L3X2szNnVlaWjr/0CEiSlG/37///geSJAllPvQJtiwv2LG1Xq/1uj3nfaOWBkxQSq2srOR5UWvUPVBvkFvrosgoUgEzCBUSAqAIeOeU1iIQTqWq+K/WREokYPKzNhqllDBqbVhEc5Ry6tl755KsZr1Tz57HhopQCEGImZ33gd6FWQwhyXDeiwhra2tzZ2anp6fPc0YHZHzwoT1HjhyJ48hay76a+zHzVVderpWyzhKRVno4qpbSWs+slRqv4YbUGvRUraxW/QIioiKlFKlwJCYOTXpD/1HotYXDIkQ4QpBIGRORUsaYJEniNM2yeprVFBKxhG4z+ECAWTiYT8gYQ4jPDr3l2RcS9fu9Z06cfI4Mj84V5Xj8ib39/sBZy8PDENlzFEdbt26x1noWhVSN8BBDbdFa1Sm/eEtz5+axVLu831NKhS6ZpSJvoYGEav0BK+VzaHAOLcdQUJVwnh1WrTWFs1F6ve7a6or1XgBQxHk/HNJwWEY8Gz5VnRqmKlH77NgRJFikn0vPcg6gIwTu4FOHnbMAUajp3jvn3Pj42JaZ6bIsmZkUhdwP/UQSR7Exa/3yrvsPsYB1ECcxnOVVAAIcSEE1pAldokC1cIiVOBeEjvCquB8hCgyP4Ogz+yzLSGvLTqHy7AHAsxACIaEwEnnnPfuhgVpCLrhhmw4Ahw49df4xOiyMPLl/v0IiUgKMAODAOjc+1hodGSmKkggRkINCD8CekyQxUcysdSSIFJMGUuG2xcq8gZ590DHOtmvee6VIpFqpY++DGQMBwgayiNjCOmuLovDexVFUq40iqZCtIqAqM3G4ggBYqYNc9UjV0dLMjGcXcQFWV9fOs68j1IeFhcUjh48AiLUlkvLOhcQBxG6/Vz2jIwGCsBsCIGIiE/pjrWJFJJWLTIbPEKsIhTDD8AAOqcxmQiqI9IAIzFyUjpRyznrnS2vD0pExptloKKWLohgM2mOtVtA1PFcFjZBIEVcO9rOnIlQ94XBFt6I2Qe44n4EOrcq+/fvn5+fiJHbWaTMsUwB5nnvn+kVOSGkSG21CbopIHEWhvjnr3LNHswaHDFcCZ1gXGpKKyksQVrFAkBBBGc0jkep5KEsb1jWiNInihIictSury85az57ZoyjnfWhZaWhix3AIDXOwATOLBx8WYQSGbkfSSysrz7FnOTc8+nt331MUhdJaac2evfPB5+m8mxgfn96w0Tnb7fWhwk9wzHFk0jRlAeesD6IID/1tgpUBV2Do86oa42pKXfkLvAi2mtnNu8bSLNFRlKRprV5PktRa2+102u21sizCma+Dfl9RKBKoMSxvBflZnm0vK+9HaAyHBjMErfTyyorz/rkoHvq5AzQAPProo0qpILqHJ6SIsPc+TZI0zWoZFmWxvLrS6Xab9XrARRNFcRyz98oY9h6RSakwoxIYWvjx2Z0UDGRAhtAM4L0g0krHfe8pJcoYQhbJ8zxIHEN/Xsh7NRj0G80RReSdo9AlhVUXGO65hIUBHC5bsJylOThsNEH9f39w7f8LH16Fadj89xIAAAAASUVORK5CYII=" alt="Miriam Tavares">
+        <div>
+          <div class="person-name">Miriam Tavares</div>
+          <div class="person-role">Front Office · CB SouthBay</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section>
+  <span class="section-label">O Desafio</span>
+  <h2 class="section-title">Cada lead sem resposta é uma venda perdida</h2>
+  <p class="section-subtitle">Sacha, os contactos da SouthBay chegam de várias plataformas — Imovirtual, Idealista, Casafari — mas a equipa nem sempre consegue responder a todos a tempo.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-stat">78%</div>
+      <p class="problem-text">dos compradores fecham negócio com o primeiro agente que responde</p>
+      <p class="problem-source">Fonte: NAR — benchmarks internacionais de mercado imobiliário</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">21×</div>
+      <p class="problem-text">mais probabilidade de qualificar a lead se contactada nos primeiros 5 minutos</p>
+      <p class="problem-source">Fonte: InsideSales / Verse.ai — benchmarks internacionais</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">47h</div>
+      <p class="problem-text">é o tempo médio de resposta de um agente imobiliário a uma lead online</p>
+      <p class="problem-source">Fonte: Verse.ai Real Estate Report — benchmark internacional</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-stat">85%</div>
+      <p class="problem-text">das leads online são perdidas na primeira hora sem follow-up</p>
+      <p class="problem-source">Fonte: Verse.ai / InsideSales — benchmarks internacionais</p>
+    </div>
+  </div>
+</section>
+
+<!-- MIRIAM -->
+<div class="miriam-section">
+  <div class="miriam-inner">
+    <div class="miriam-header">
+      <div class="hero-badge" style="margin-bottom: 1rem;">Assistente Virtual de Voz</div>
+      <div class="miriam-name">MarIA</div>
+      <div class="miriam-role">Assistente IA de Voz · Coldwell Banker SouthBay</div>
+    </div>
+
+    <div class="miriam-grid">
+      <!-- Left: Flow -->
+      <div class="miriam-flow">
+        <div class="flow-step">
+          <div class="flow-number">1</div>
+          <div class="flow-content">
+            <h4>Lead entra no sistema</h4>
+            <p>Pedido de contacto via Imovirtual, Idealista ou site. A Miriam Tavares ou a equipa partilha o contacto com a MarIA ou a lead liga directamente para o número dedicado.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">2</div>
+          <div class="flow-content">
+            <h4>MarIA atende ou liga em minutos</h4>
+            <p>Voz natural em PT-PT (voz "Marta" · ElevenLabs Turbo v2.5). Atende chamadas inbound 24/7. Outbound automático disponível na Fase 2 com integração CRM.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">3</div>
+          <div class="flow-content">
+            <h4>Pré-qualificação natural</h4>
+            <p>Confirma interesse no imóvel, recolhe finalidade (habitação/investimento), timeline, situação de financiamento — sem interrogatório, com conversa fluida.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">4</div>
+          <div class="flow-content">
+            <h4>Propõe visita e recolhe contacto</h4>
+            <p>Sugere horários com base na disponibilidade do consultor. Na Fase 1, os horários são pré-configurados; na Fase 2, consulta Google Calendar em tempo real.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">5</div>
+          <div class="flow-content">
+            <h4>Envia SMS de confirmação</h4>
+            <p>O cliente recebe SMS automático com data, hora e morada da visita. O consultor é notificado. Actualização automática do CRM disponível na Fase 2.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Capabilities -->
+      <div class="miriam-capabilities">
+        <div class="cap-title">Fase 1 — MVP (pronto a demonstrar)</div>
+        <div class="cap-item">
+          <div class="cap-icon">🎙️</div>
+          <div class="cap-text">Voz natural PT-PT "Marta" (ElevenLabs Turbo v2.5)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">📊</div>
+          <div class="cap-text">Pré-qualificação natural: finalidade, timeline, financiamento</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">💬</div>
+          <div class="cap-text">SMS automático de confirmação via webhook</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🌙</div>
+          <div class="cap-text">Atendimento inbound 24/7 (browser + telefone)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🤖</div>
+          <div class="cap-text">LLM: Gemini 2.5 Flash (baixa latência, ~€0.03/chamada)</div>
+        </div>
+
+        <div class="cap-title" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">Fase 2 — Integrações (a partir da semana 4)</div>
+        <div class="cap-item">
+          <div class="cap-icon">📅</div>
+          <div class="cap-text">Google Calendar em tempo real (requer setup OAuth)</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">📞</div>
+          <div class="cap-text">Outbound automático com número PT dedicado</div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🔄</div>
+          <div class="cap-text">Casafari/VOSS: leitura de leads + actualização de estado*</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="color: rgba(255,255,255,0.4); font-size: 0.75rem; text-align: center; margin-top: 2rem;">
+      * A integração de escrita no CRM Casafari/VOSS depende de validação técnica da API com a vossa equipa de IT. A leitura de propriedades e dados de mercado está disponível via developer.casafari.com. Caso a integração directa não seja possível, garantimos alternativa via importação CSV ou webhook dedicado. Número PT +351 308 800 522 activo.
+    </p>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div style="padding: 2rem;">
+  <div class="demo-banner" id="demo">
+    <h3>Experimente a MarIA agora mesmo</h3>
+    <p>Clique no botão abaixo para conversar com a MarIA directamente no seu browser — sem instalar nada.</p>
+    <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_0501kk2x1t24evf8msj67h99b1zq" target="_blank" class="demo-btn">🎙️ Falar com a MarIA</a>
+    <div style="margin-top:1.5rem; text-align:left; display:inline-block; background:rgba(255,255,255,0.08); border-radius:12px; padding:1.2rem 1.5rem;">
+      <div style="color:rgba(255,255,255,0.6); font-size:0.75rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.6rem;">💡 Experimente perguntar:</div>
+      <div style="color:rgba(255,255,255,0.8); font-size:0.85rem; line-height:1.8;">
+        "Quero visitar o T3 em Almada com vista rio"<br>
+        "Preciso de um apartamento até 300 mil euros"<br>
+        "Estou a pensar comprar para investimento"<br>
+        "Pode agendar uma visita para sábado de manhã?"
+      </div>
+    </div>
+    <p style="color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 1rem;">Funciona em qualquer browser com microfone. Sem necessidade de criar conta.</p>
+  </div>
+</div>
+
+<!-- CENÁRIO REAL -->
+<section>
+  <span class="section-label">Caso Prático</span>
+  <h2 class="section-title">Exemplo: T3 em Almada, 195.000€</h2>
+  <p class="section-subtitle">Sacha, este cenário baseia-se na realidade da SouthBay — exactamente como a MarIA libertaria a Miriam Tavares e a equipa para fechar negócios.</p>
+
+  <div class="roi-card">
+    <div class="roi-grid">
+      <div class="roi-column">
+        <h4>❌ Sem MarIA (Hoje)</h4>
+        <p class="roi-line">Imóvel publicado nos portais</p>
+        <p class="roi-line">20 contactos entram no Casafari</p>
+        <p class="roi-line">Consultora liga 1 a 1, manualmente</p>
+        <p class="roi-line">Demora 1-2 dias a contactar todos</p>
+        <p class="roi-line">Várias leads já contactaram outra agência</p>
+        <p class="roi-line highlight" style="color: #EF4444;">Resultado: Parte significativa das leads perdidas</p>
+      </div>
+      <div class="roi-divider"></div>
+      <div class="roi-column">
+        <h4>✅ Com MarIA</h4>
+        <p class="roi-line">Imóvel publicado nos portais</p>
+        <p class="roi-line">20 contactos entram no CRM</p>
+        <p class="roi-line">Fase 1: Leads ligam para número dedicado, MarIA atende imediatamente</p>
+        <p class="roi-line">Fase 2: MarIA liga proactivamente a novas leads em &lt;5 min</p>
+        <p class="roi-line">Pré-qualifica e agenda visitas automaticamente</p>
+        <p class="roi-line highlight" style="color: var(--ai-teal);">Resultado: Leads atendidas 24/7, visitas agendadas + SMS enviado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SOCIAL PROOF -->
+<section style="padding: 3rem 2rem;">
+  <div style="max-width:900px; margin:0 auto; display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; text-align:center;">
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#002D5F;">93%</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">dos consumidores esperam resposta em menos de 10 minutos ao contactar uma empresa</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">HubSpot, 2025</div>
+    </div>
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#0D9488;">4.2×</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">mais probabilidade de converter leads quando contactadas nos primeiros 5 minutos vs 30 minutos</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">InsideSales / MIT, Lead Response Study</div>
+    </div>
+    <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 24px rgba(0,45,95,0.08);">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#B8860B;">78%</div>
+      <div style="color:#6B7B8D; font-size:0.85rem; margin-top:0.5rem;">dos compradores fecham com a primeira agência que lhes responde</div>
+      <div style="color:#94a3b8; font-size:0.7rem; margin-top:0.3rem; font-style:italic;">NAR (National Association of Realtors), 2024</div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <span class="section-label">Investimento</span>
+  <h2 class="section-title">Planos adaptados à sua operação</h2>
+  <p class="section-subtitle">Sem fidelização. Sem surpresas. Preços baseados em custos reais com total transparência.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Piloto</div>
+      <div class="pricing-price">297€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 750€</div>
+      <ul class="pricing-features">
+        <li>Até 150 chamadas/mês (≈ 5 min cada)</li>
+        <li>150 SMS de confirmação incluídos</li>
+        <li>1 agente MarIA — inbound 24/7</li>
+        <li>Número PT dedicado (+351)</li>
+        <li>Painel de controlo + transcrições</li>
+        <li>Suporte por email (48h)</li>
+      </ul>
+      <p class="pricing-note">Chamadas extra: €0,49/chamada. Setup inclui: configuração do agente, personalização de script e voz, número PT dedicado, painel, e formação de 1h.</p>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-badge">RECOMENDADO</div>
+      <div class="pricing-name">Professional</div>
+      <div class="pricing-price">497€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 1.480€</div>
+      <ul class="pricing-features">
+        <li>Até 500 chamadas/mês (≈ 5 min cada)</li>
+        <li>500 SMS de confirmação incluídos</li>
+        <li>1 agente MarIA — inbound 24/7 + outbound</li>
+        <li>Integrações: Calendar + CRM + SMS auto</li>
+        <li>Relatórios semanais de performance</li>
+        <li>Formação 2h + manual de utilização</li>
+        <li>Suporte prioritário (24h)</li>
+      </ul>
+      <p class="pricing-note">Chamadas extra: €0,45/chamada. Setup inclui: configuração completa, treino com dados reais da SouthBay, integração Calendar + CRM + SMS, e formação à equipa.</p>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-name">Agência</div>
+      <div class="pricing-price">897€ <span>/mês</span></div>
+      <div class="pricing-setup">Setup único: 2.480€</div>
+      <ul class="pricing-features">
+        <li>Até 1.200 chamadas/mês (≈ 5 min cada)</li>
+        <li>1.200 SMS incluídos</li>
+        <li>Até 3 agentes MarIA (multilíngue / multi-equipa)</li>
+        <li>Inbound 24/7 + outbound 100% automático</li>
+        <li>Lead entra no CRM → MarIA liga em minutos</li>
+        <li>Todas as integrações + API dedicada</li>
+        <li>Dashboard analytics avançado</li>
+        <li>Account manager dedicado (3 meses)</li>
+        <li>Formação 4h + docs + vídeo + onboarding equipa</li>
+        <li>Suporte prioritário (4h)</li>
+      </ul>
+      <p class="pricing-note">Chamadas extra: €0,39/chamada. Setup inclui: configuração multi-agente, treino avançado com dados SouthBay, todas as integrações, documentação completa, e acompanhamento dedicado.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:2rem; max-width:700px; margin-left:auto; margin-right:auto;">
+    Todos os preços em EUR + IVA (23%). Cada chamada inclui até 5 minutos de conversação + 1 SMS de confirmação automático. Chamadas superiores a 5 minutos são contabilizadas proporcionalmente. Sem fidelização — cancele a qualquer momento com 30 dias de aviso.
+  </p>
+</section>
+
+<!-- ROI -->
+<section>
+  <span class="section-label">Retorno</span>
+  <h2 class="section-title">Uma venda extra paga 12 meses de serviço</h2>
+  <p class="section-subtitle">Estimativa conservadora baseada na operação da Coldwell Banker SouthBay.</p>
+
+  <div class="roi-card">
+    <div class="roi-grid">
+      <div class="roi-column">
+        <h4>Dados Reais</h4>
+        <p class="roi-line">Valor médio de transacção: ~200.000€</p>
+        <p class="roi-line">Comissão imobiliária (5%): ~10.000€</p>
+        <p class="roi-line">Parte da agência (~50%): ~5.000€</p>
+        <p class="roi-line">Investimento mensal (Professional): 497€</p>
+        <p class="roi-line">Custo anual: 5.964€ + 1.480€ setup = 7.444€ (1.º ano)</p>
+        <p class="roi-line highlight" style="color: var(--ai-teal); font-size:1.1rem; margin-top:0.5rem;">≈ €1,24 por lead contactada (1.º ano)</p>
+        <p class="roi-line" style="font-size:0.8rem; color:#94a3b8;">Baseado em ~6.000 leads/ano (500/mês × 12)</p>
+      </div>
+      <div class="roi-divider"></div>
+      <div class="roi-column" style="text-align: center;">
+        <h4>Análise</h4>
+        <div class="roi-big" style="font-size: 2.2rem;">1 venda extra</div>
+        <p class="roi-line">paga o investimento de um ano inteiro</p>
+        <p class="roi-line" style="margin-top: 1.5rem;">Se a MarIA ajudar a fechar apenas</p>
+        <div class="roi-big" style="color: var(--cb-gold); font-size: 2rem;">+2 vendas/ano</div>
+        <p class="roi-line">o ROI é superior a 100%</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align: center; color: #94a3b8; font-size: 0.75rem; margin-top: 1.5rem;">
+    Nota: Estes valores são estimativas conservadoras. O ROI real dependerá do volume de leads, taxa de conversão e valor médio das transacções. Comissões variam conforme o modelo contratual.
+  </p>
+</section>
+
+<!-- TECNOLOGIA -->
+<section>
+  <span class="section-label">Tecnologia</span>
+  <h2 class="section-title">Infra-estrutura fiável e segura</h2>
+  <p class="section-subtitle">Componentes validados, com RGPD em mente.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h4>Voz: ElevenLabs Turbo v2.5</h4>
+      <p>Síntese de voz com latência ultra-baixa. Voz "Marta" — warm, confiante, PT-PT europeu nativo. Seleccionada de 6 vozes testadas.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>LLM: Gemini 2.5 Flash</h4>
+      <p>Modelo de linguagem rápido e económico. Suporte nativo a português europeu. ~€0.03/chamada.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>SMS: Webhook + Zadarma</h4>
+      <p>SMS de confirmação disparado automaticamente no final da chamada via webhook. Envio imediato com dados da visita agendada.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>Telefonia: Zadarma SIP Trunk</h4>
+      <p>Trunk SIP com número fixo PT (+351 308 800 522) activo. Chamadas inbound e outbound operacionais para números fixos e móveis portugueses.</p>
+      <span class="tech-badge" style="background: rgba(16,185,129,0.15); color: #10B981;">✓ Operacional</span>
+    </div>
+    <div class="tech-card">
+      <h4>Calendário: Google Calendar API</h4>
+      <p>Integração via webhook para verificar disponibilidade e agendar visitas. Requer setup OAuth com os calendários dos consultores.</p>
+      <span class="tech-badge" style="background: rgba(234,179,8,0.15); color: #D97706;">⏳ Fase 2 — setup incluído</span>
+    </div>
+    <div class="tech-card">
+      <h4>CRM: Casafari / VOSS</h4>
+      <p>API de leitura disponível (developer.casafari.com). Escrita/actualização de estado dependente de validação técnica com a vossa equipa de IT.</p>
+      <span class="tech-badge" style="background: rgba(234,179,8,0.15); color: #D97706;">⏳ A validar com equipa CB</span>
+    </div>
+    <div class="tech-card" style="border-left-color: var(--cb-gold);">
+      <h4>RGPD e Privacidade</h4>
+      <p>Totalmente conforme com RGPD. No início de cada chamada, a MarIA informa que a conversa pode ser gravada e pede consentimento verbal explícito antes de prosseguir. Os dados são processados exclusivamente na UE (ElevenLabs EU, Frankfurt). Transcrições e gravações são armazenadas com encriptação AES-256 e podem ser eliminadas a pedido do titular.</p>
+      <span class="tech-badge">EU Data Residency</span>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <span class="section-label">Implementação</span>
+  <h2 class="section-title">Próximos passos</h2>
+  <p class="section-subtitle">Fase 1 operacional em 2-3 semanas. Integrações completas em 6-8 semanas.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 1</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Demo ao Vivo + Decisão</h4>
+        <p>Apresentação da MarIA à equipa via browser. Testes com chamadas reais. Afinação de script e voz com feedback da equipa. Alinhamento sobre integrações Casafari com IT.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 2-3</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Fase 1: MVP Operacional + Formação</h4>
+        <p>Agente inbound activo 24/7 com número PT. SMS de confirmação automático. Painel de chamadas e transcrições. <strong>Sessão de formação à equipa</strong> (utilização do painel, interpretação de relatórios, troubleshooting). A equipa pode partilhar leads manualmente → MarIA liga.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 4-6</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Fase 2: Integrações</h4>
+        <p>Google Calendar em tempo real. Outbound automático (lead entra → MarIA liga em minutos). Validação da API Casafari com a equipa de IT. Ajustes contínuos com base em métricas reais.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Semana 7-8</div>
+      <div class="timeline-dot-container">
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-content">
+        <h4>Operação Autónoma</h4>
+        <p>Fluxo completo: lead → chamada → qualificação → visita agendada → SMS → CRM actualizado. Relatórios semanais. Suporte contínuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="contact-inner">
+    <h2>Sacha, pronto para nunca mais perder uma lead?</h2>
+    <p>Demo personalizada preparada para si e para a Miriam Tavares — vamos ver a MarIA em acção.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:1.5rem; flex-wrap:wrap;">
+      <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_0501kk2x1t24evf8msj67h99b1zq" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; background:linear-gradient(135deg, #0D9488, #0F766E); color:white; padding:1rem 2rem; border-radius:50px; font-weight:700; font-size:1.05rem; text-decoration:none; box-shadow:0 4px 20px rgba(13,148,136,0.3); transition:all 0.3s ease;">🎙️ Experimentar Demo Agora</a>
+      <a href="mailto:bilal.machraa@aiparati.pt?subject=Agendar%20Demo%20CB%20SouthBay" style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.12); border:2px solid var(--cb-light-gold); color:var(--cb-light-gold); padding:1rem 2rem; border-radius:50px; font-weight:700; font-size:1.05rem; text-decoration:none; transition:all 0.3s ease;">📅 Agendar Reunião</a>
+    </div>
+    <p style="color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:2rem;">⏰ Condições de lançamento válidas até 31 de Março 2026 · Implementação pode iniciar esta semana</p>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;">
+      <div class="contact-card">
+        <div class="contact-name">Bilal Machraa</div>
+        <div class="contact-role">AiParaTi — Soluções de Inteligência Artificial</div>
+        <div class="contact-info">
+          bilal.machraa@aiparati.pt<br>
+          +351 918 911 308<br>
+          aiparati.pt
+        </div>
+      </div>
+      <div class="contact-card" style="border-color: rgba(184,134,11,0.3);">
+        <div class="contact-name" style="font-size:0.85rem; color: var(--cb-gray);">Proposta preparada para</div>
+        <div class="contact-role" style="font-weight:600; color: var(--cb-white);">Sacha Fischietti · Broker</div>
+        <div class="contact-role">Miriam Tavares · Front Office</div>
+        <div class="contact-info" style="margin-top:0.5rem;">
+          sfischietti@cbsouthbay.pt<br>
+          mtavares@cbsouthbay.pt
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  AiParaTi © 2026 · Proposta confidencial preparada para Sacha Fischietti & Miriam Tavares — Coldwell Banker SouthBay · Todos os preços em EUR + IVA · Proposta válida por 30 dias
+</div>
+
+<style>
+  elevenlabs-convai {
+    --elevenlabs-convai-widget-width: 56px;
+    --elevenlabs-convai-widget-height: 56px;
+  }
+  /* Custom popup tooltip for Sara widget */
+  .sara-widget-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+  }
+  .sara-popup-hint {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    background: linear-gradient(135deg, #012169, #0a3a8a);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    max-width: 280px;
+    box-shadow: 0 8px 30px rgba(1,33,105,0.35);
+    animation: saraFadeInUp 0.6s ease-out 2s both, saraPulse 4s ease-in-out 3s infinite;
+    z-index: 10000;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .sara-popup-hint::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 22px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #012169;
+  }
+  .sara-popup-hint .sara-name {
+    font-weight: 700;
+    color: #C5B358;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sara-popup-hint .sara-text {
+    font-weight: 400;
+  }
+  .sara-popup-hint .sara-cta {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #C5B358;
+  }
+  .sara-popup-hint .sara-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+  .sara-popup-hint .sara-close:hover {
+    color: white;
+  }
+  @keyframes saraFadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes saraPulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(1,33,105,0.35); }
+    50% { box-shadow: 0 8px 40px rgba(1,33,105,0.55), 0 0 20px rgba(197,179,88,0.15); }
+  }
+</style>
+
+<!-- Popup tooltip personalizado -->
+<div class="sara-popup-hint" id="saraHint" onclick="document.getElementById('saraHint').style.display='none'">
+  <span class="sara-close" onclick="event.stopPropagation(); document.getElementById('saraHint').style.display='none'">✕</span>
+  <span class="sara-name">Sara · Consultora AiParaTi</span>
+  <span class="sara-text">Quer saber como a sua agência pode deixar de perder leads fora do horário? Clique para falar comigo.</span>
+  <span class="sara-cta">🎙️ Ouvir mais sobre a proposta →</span>
+</div>
+
+<!-- Agente Comercial Sara — explica a proposta e vende o serviço -->
+<script src="https://elevenlabs.io/convai-widget/index.js" async></script>
+<elevenlabs-convai agent-id="agent_2201kk83syj6fk1r11fyw9k471rt"></elevenlabs-convai>
+
+<script>
+  // Hide popup when user clicks on the ElevenLabs widget
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('elevenlabs-convai')) {
+      var hint = document.getElementById('saraHint');
+      if (hint) hint.style.display = 'none';
+    }
+  });
+  // Auto-hide popup after 15 seconds
+  setTimeout(function() {
+    var hint = document.getElementById('saraHint');
+    if (hint && hint.style.display !== 'none') {
+      hint.style.opacity = '0';
+      hint.style.transition = 'opacity 0.5s ease';
+      setTimeout(function() { hint.style.display = 'none'; }, 500);
+    }
+  }, 15000);
+</script>
+</body>
+</html>
